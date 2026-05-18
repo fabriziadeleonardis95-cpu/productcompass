@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>amenitiz — career compass — product</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --blue:#507FE6; --blue-dark:#2D58B8; --blue-darker:#1A3A8A; --blue-light:#7BA3EF;
+  --blue-pale:#D6E4FB; --blue-bg:#EEF4FF;
+  --gold:#C9A96E; --gold-dark:#8B6F3F; --gold-light:#E8D5B0; --gold-bg:#FFF8ED;
+  --white:#FFFFFF; --gray-50:#F7F9FE; --gray-100:#EBF0FA; --gray-200:#CFDAF5;
+  --gray-400:#8FA6D4; --gray-600:#4A6199; --gray-900:#0D1F4A;
+  --font:'DM Sans',sans-serif; --radius:16px; --radius-sm:10px;
+}
+body { font-family:var(--font); background:var(--gray-50); color:var(--gray-900); min-height:100vh; line-height:1.6; }
+
+/* GATE */
+#gate { position:fixed; inset:0; z-index:1000; background:var(--blue-darker); display:flex; align-items:center; justify-content:center; padding:24px; }
+#gate.hidden { display:none; }
+.gate-bg { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.gate-blob { position:absolute; border-radius:50%; background:rgba(255,255,255,0.04); }
+.gb1 { width:400px; height:320px; top:-80px; left:-60px; border-radius:60% 40% 70% 30%; }
+.gb2 { width:280px; height:220px; bottom:-40px; right:-40px; border-radius:40% 60% 30% 70%; }
+.gb3 { width:160px; height:160px; top:40%; left:60%; border-radius:50%; background:rgba(201,169,110,0.06); }
+.gate-deco-tl { position:absolute; top:32px; left:32px; opacity:0.25; }
+.gate-deco-br { position:absolute; bottom:32px; right:32px; opacity:0.2; }
+.gate-card { position:relative; z-index:1; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:20px; padding:40px 36px 36px; width:100%; max-width:400px; backdrop-filter:blur(12px); animation:gateIn .4s cubic-bezier(.22,1,.36,1) both; }
+@keyframes gateIn { from { opacity:0; transform:translateY(16px) scale(.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+.gate-logo { font-size:18px; font-weight:300; color:var(--white); letter-spacing:-.01em; margin-bottom:4px; }
+.gate-title { font-size:22px; font-weight:500; color:var(--white); margin-bottom:6px; line-height:1.2; }
+.gate-sub { font-size:13px; color:rgba(255,255,255,0.5); margin-bottom:28px; line-height:1.5; }
+.gate-field { margin-bottom:14px; }
+.gate-label { display:block; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.07em; color:rgba(255,255,255,0.5); margin-bottom:6px; }
+.gate-input { width:100%; padding:11px 14px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.15); border-radius:10px; font-family:var(--font); font-size:14px; color:var(--white); outline:none; transition:border-color .15s,background .15s; }
+.gate-input::placeholder { color:rgba(255,255,255,0.3); }
+.gate-input:focus { border-color:rgba(255,255,255,0.4); background:rgba(255,255,255,0.12); }
+.gate-input.error { border-color:#F08080; }
+.gate-error { font-size:12px; color:#F08080; margin-top:8px; min-height:18px; display:flex; align-items:center; gap:5px; }
+.gate-error::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:#F08080; flex-shrink:0; }
+.gate-error:empty { display:none; } .gate-error:empty::before { display:none; }
+.gate-btn { width:100%; margin-top:20px; padding:13px; background:var(--blue); border:none; border-radius:10px; font-family:var(--font); font-size:14px; font-weight:500; color:var(--white); cursor:pointer; transition:background .15s,transform .1s; letter-spacing:.01em; }
+.gate-btn:hover { background:var(--blue-dark); } .gate-btn:active { transform:scale(.99); }
+.gate-hint { margin-top:16px; text-align:center; font-size:11.5px; color:rgba(255,255,255,0.3); line-height:1.5; }
+
+/* APP */
+#app { display:none; } #app.visible { display:block; }
+header { background:var(--blue); padding:0; position:relative; overflow:hidden; min-height:72px; display:flex; align-items:center; }
+.header-bg { position:absolute; inset:0; pointer-events:none; }
+.blob { position:absolute; border-radius:50%; background:rgba(255,255,255,0.08); }
+.blob-1 { width:180px; height:140px; top:-40px; left:60px; border-radius:60% 40% 70% 30%; }
+.blob-2 { width:120px; height:100px; top:10px; right:200px; border-radius:40% 60% 30% 70%; }
+.blob-3 { width:80px; height:80px; bottom:-20px; right:80px; border-radius:50%; }
+.deco-svg { position:absolute; right:24px; top:50%; transform:translateY(-50%); opacity:0.5; }
+.header-inner { position:relative; z-index:1; padding:16px 40px; display:flex; align-items:center; justify-content:space-between; width:100%; }
+.logo { font-size:20px; font-weight:300; color:var(--white); letter-spacing:-.01em; }
+.header-right { display:flex; align-items:center; gap:16px; }
+.header-tag { font-size:12px; font-weight:400; color:rgba(255,255,255,0.7); letter-spacing:.02em; }
+.logout-btn { font-size:11.5px; font-weight:400; color:rgba(255,255,255,0.5); background:none; border:1px solid rgba(255,255,255,0.2); border-radius:20px; padding:4px 12px; cursor:pointer; font-family:var(--font); transition:all .15s; letter-spacing:.01em; }
+.logout-btn:hover { color:var(--white); border-color:rgba(255,255,255,0.5); }
+
+.container { max-width:1100px; margin:0 auto; padding:28px 24px 60px; }
+
+/* PATH SELECTOR */
+.selector-intro { text-align:center; margin-bottom:18px; }
+.selector-title { font-size:22px; font-weight:500; color:var(--gray-900); margin-bottom:8px; letter-spacing:-.015em; }
+.selector-sub { font-size:12.5px; color:var(--gray-600); max-width:680px; margin:0 auto; line-height:1.55; }
+.paths-container { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,0.42fr); gap:16px; align-items:start; margin-bottom:22px; }
+.path-section { min-width:0; border-radius:14px; padding:14px 14px 16px; border:1.5px solid; }
+.path-section-ic { background:linear-gradient(180deg,var(--blue-bg) 0%,var(--white) 80%); border-color:var(--blue-pale); }
+.path-section-mg { background:linear-gradient(180deg,var(--gold-bg) 0%,var(--white) 80%); border-color:var(--gold-light); }
+.path-head { margin-bottom:12px; padding-bottom:10px; border-bottom:1px dashed; display:flex; align-items:baseline; gap:10px; }
+.path-section-ic .path-head { border-bottom-color:var(--blue-pale); }
+.path-section-mg .path-head { border-bottom-color:var(--gold-light); }
+.path-head-icon { font-size:16px; line-height:1; flex-shrink:0; }
+.path-head-text { flex:1; min-width:0; }
+.path-head-title { font-size:13px; font-weight:600; letter-spacing:.02em; line-height:1.2; }
+.path-section-ic .path-head-title { color:var(--blue-darker); }
+.path-section-mg .path-head-title { color:var(--gold-dark); }
+.path-head-sub { font-size:11.5px; font-weight:400; color:var(--gray-600); margin-top:3px; line-height:1.4; }
+.ic-grid-wrap { overflow-x:auto; padding-bottom:4px; }
+.ic-grid { display:grid; grid-template-columns:48px repeat(6,minmax(118px,1fr)); gap:6px; min-width:780px; }
+.track-header { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--gray-400); text-align:center; padding:4px 4px 8px; }
+.mg-ladder { display:grid; grid-template-columns:48px 1fr; gap:6px; }
+.org-cell-row { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.ic-cell-stack { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.ic-cell-stack .org-cell { min-height:38px; padding:7px 9px; font-size:11.5px; }
+
+.level-label { font-size:11px; font-weight:600; color:var(--gray-400); text-align:center; align-self:center; letter-spacing:.04em; user-select:none; cursor:pointer; padding:8px 4px; border-radius:8px; transition:all .15s; background:var(--white); border:1.5px solid var(--gray-200); position:relative; }
+.level-label:hover { background:var(--blue-bg); border-color:var(--blue-light); color:var(--blue); }
+.level-label.mg-label:hover { background:var(--gold-bg); border-color:var(--gold); color:var(--gold-dark); }
+.level-label.active-level { background:var(--blue); color:var(--white); border-color:var(--blue); box-shadow:0 2px 6px rgba(80,127,230,0.3); }
+.level-label.mg-label.active-level { background:var(--gold); color:var(--white); border-color:var(--gold); box-shadow:0 2px 6px rgba(201,169,110,0.35); }
+
+.org-cell { background:var(--white); border:1.5px solid var(--gray-200); border-radius:10px; padding:9px 10px; font-size:12px; font-family:var(--font); font-weight:400; color:var(--gray-600); cursor:pointer; transition:all .15s; text-align:center; line-height:1.3; display:flex; align-items:center; justify-content:center; min-height:42px; }
+.org-cell:hover { border-color:var(--blue-light); color:var(--blue); background:var(--blue-bg); }
+.org-cell.active { border-color:var(--blue); background:var(--blue); color:var(--white); font-weight:500; box-shadow:0 2px 8px rgba(80,127,230,0.25); }
+.org-cell-mg { border-color:var(--gold-light); }
+.org-cell-mg:hover { border-color:var(--gold); color:var(--gold-dark); background:var(--gold-bg); }
+.org-cell-mg.active { border-color:var(--gold); background:var(--gold); color:var(--white); box-shadow:0 2px 8px rgba(201,169,110,0.3); }
+.org-empty { border:1px dashed rgba(207,218,245,0.5); border-radius:10px; background:transparent; min-height:42px; }
+
+/* SECTION HEADERS (between major blocks) */
+.sec-divider { display:flex; align-items:center; gap:10px; margin:0 0 10px; flex-wrap:wrap; }
+.sec-pill { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; padding:3px 10px; border-radius:12px; }
+.sec-pill-blue { color:var(--blue-darker); background:var(--blue-bg); border:1px solid var(--blue-pale); }
+.sec-pill-gold { color:var(--gold-dark); background:var(--gold-bg); border:1px solid var(--gold-light); }
+.sec-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; flex:1; min-width:200px; }
+
+/* COLLAPSIBLE PANEL */
+.panel { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); margin-bottom:18px; overflow:hidden; transition:border-color .2s; }
+.panel.is-mg { border-color:var(--gold-light); }
+.panel-header { display:flex; align-items:center; gap:12px; padding:13px 16px; cursor:pointer; background:var(--blue-bg); transition:background .15s; user-select:none; }
+.panel.is-mg .panel-header { background:var(--gold-bg); }
+.panel-header:hover { background:var(--blue-pale); }
+.panel.is-mg .panel-header:hover { background:var(--gold-light); }
+.panel-icon { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--blue-dark); background:var(--white); padding:3px 9px; border-radius:12px; border:1px solid var(--blue-pale); flex-shrink:0; }
+.panel.is-mg .panel-icon { color:var(--gold-dark); border-color:var(--gold); }
+.panel-title { flex:1; font-size:13.5px; font-weight:500; color:var(--blue-darker); }
+.panel.is-mg .panel-title { color:var(--gold-dark); }
+.panel-title-strong { font-weight:600; }
+.panel-hint { font-size:11px; color:var(--gray-600); font-style:italic; margin-right:4px; }
+.panel-chevron { width:22px; height:22px; display:flex; align-items:center; justify-content:center; transition:transform .25s cubic-bezier(.4,0,.2,1); color:var(--blue-dark); flex-shrink:0; }
+.panel.is-mg .panel-chevron { color:var(--gold-dark); }
+.panel.is-open .panel-chevron { transform:rotate(180deg); }
+.panel-body { max-height:0; overflow:hidden; transition:max-height .35s cubic-bezier(.4,0,.2,1); }
+.panel.is-open .panel-body { max-height:3000px; }
+.panel-inner { padding:16px 18px 18px; }
+
+/* TABS (inside Competencies panel) */
+.cmp-tabs { display:flex; gap:4px; border-bottom:1.5px solid var(--gray-100); margin-bottom:16px; flex-wrap:wrap; }
+.cmp-tab { font-family:var(--font); font-size:12.5px; font-weight:500; color:var(--gray-600); background:transparent; border:none; padding:10px 16px; cursor:pointer; border-bottom:2px solid transparent; margin-bottom:-1.5px; transition:color .15s,border-color .15s; letter-spacing:.01em; display:flex; align-items:center; gap:6px; }
+.cmp-tab:hover { color:var(--blue-dark); }
+.panel.is-mg .cmp-tab:hover { color:var(--gold-dark); }
+.cmp-tab.active { color:var(--blue-dark); border-bottom-color:var(--blue); font-weight:600; background:var(--blue-bg); }
+.panel.is-mg .cmp-tab.active { color:var(--gold-dark); border-bottom-color:var(--gold); background:var(--gold-bg); }
+.cmp-tab-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.dot-core { background:#2E7D5C; } .dot-persona { background:#6B3FA0; }
+.cmp-content { display:none; }
+.cmp-content.active { display:block; animation:fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:translateY(0); } }
+
+/* LEVEL DEFINITION CONTENT */
+.ld-mantra { font-style:italic; font-size:13.5px; color:var(--gray-600); padding:11px 14px; background:var(--blue-bg); border-left:3px solid var(--blue); border-radius:4px; margin-bottom:14px; line-height:1.55; }
+.panel.is-mg .ld-mantra { background:var(--gold-bg); border-left-color:var(--gold); }
+.ld-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.ld-grid.cols-2 { grid-template-columns:repeat(2,1fr); }
+.ld-dim { background:var(--gray-50); border-radius:var(--radius-sm); padding:11px 13px; border:1px solid var(--gray-100); }
+.ld-dim-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; color:var(--blue); margin-bottom:5px; }
+.panel.is-mg .ld-dim-label { color:var(--gold-dark); }
+.ld-dim-text { font-size:12px; color:var(--gray-600); line-height:1.55; }
+
+/* COMPETENCIES CARDS */
+.cmp-grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.cmp-grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.cmp-card { background:var(--gray-50); border-radius:var(--radius-sm); padding:12px 14px; border:1px solid var(--gray-100); border-left:3px solid #2E7D5C; }
+.cmp-card.persona { border-left-color:#6B3FA0; }
+.cmp-card-label { font-size:11.5px; font-weight:600; color:#2E7D5C; margin-bottom:7px; line-height:1.3; }
+.cmp-card.persona .cmp-card-label { color:#6B3FA0; }
+.cmp-bullets { margin:0; padding-left:16px; list-style:disc; }
+.cmp-bullets li { font-size:11.5px; color:var(--gray-600); line-height:1.55; margin-bottom:4px; }
+.cmp-bullets li:last-child { margin-bottom:0; }
+
+/* JOURNEY */
+.journey-card { background:var(--blue); border-radius:var(--radius); padding:20px 24px 18px; margin-bottom:16px; position:relative; overflow:hidden; }
+.journey-card .blob { background:rgba(255,255,255,0.06); }
+.journey-card .jb1 { width:160px; height:120px; top:-30px; right:40px; border-radius:50% 40% 60% 50%; }
+.journey-card .jb2 { width:80px; height:80px; bottom:-20px; left:20px; border-radius:40% 60% 50% 60%; }
+.journey-deco { position:absolute; right:20px; bottom:10px; opacity:0.3; }
+.journey-label { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.6); margin-bottom:14px; position:relative; z-index:1; }
+.journey { display:flex; align-items:center; gap:0; overflow-x:auto; padding-bottom:2px; position:relative; z-index:1; }
+.jstep { display:flex; flex-direction:column; align-items:center; flex-shrink:0; cursor:pointer; transition:transform .15s; }
+.jstep:hover { transform:translateY(-2px); } .jstep:hover .jcircle { box-shadow:0 4px 12px rgba(0,0,0,0.18); }
+.jcircle { width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:500; flex-shrink:0; transition:box-shadow .15s; }
+.j-past { background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.5); border:1.5px solid rgba(255,255,255,0.2); }
+.j-current { background:var(--white); color:var(--blue); border:2px solid var(--white); font-weight:600; }
+.j-next { background:rgba(255,255,255,0.25); color:var(--white); border:2px solid rgba(255,255,255,0.5); }
+.j-future { background:transparent; color:rgba(255,255,255,0.35); border:1.5px dashed rgba(255,255,255,0.2); }
+.jcircle.j-mg { background:var(--gold-light); color:var(--gold-dark); border-color:var(--gold-light); }
+.jcircle.j-mg.j-current { background:var(--white); color:var(--gold-dark); border:2px solid var(--white); }
+.jcircle.j-mg.j-next { background:rgba(255,255,255,0.4); color:var(--gold-dark); border:2px solid rgba(255,255,255,0.6); }
+.jcircle.j-mg.j-future { background:transparent; color:rgba(255,255,255,0.5); border:1.5px dashed rgba(255,255,255,0.35); }
+.jlabel { font-size:10px; color:rgba(255,255,255,0.5); text-align:center; margin-top:6px; max-width:80px; line-height:1.3; }
+.jlabel.current { color:var(--white); font-weight:500; } .jlabel.next { color:rgba(255,255,255,0.75); }
+.jlabel.j-mg-label { color:rgba(255,255,255,0.55); } .jlabel.j-mg-label.current { color:var(--white); }
+.jarrow { width:24px; height:2px; background:rgba(255,255,255,0.2); flex-shrink:0; position:relative; margin-bottom:20px; }
+.jarrow::after { content:''; position:absolute; right:-5px; top:-4px; border-left:8px solid rgba(255,255,255,0.2); border-top:5px solid transparent; border-bottom:5px solid transparent; }
+.jarrow.active { background:rgba(255,255,255,0.5); } .jarrow.active::after { border-left-color:rgba(255,255,255,0.5); }
+.jarrow.j-optional { background:transparent; border-top:1.5px dashed rgba(255,255,255,0.45); height:0; margin-top:calc(-1.5px / 2); }
+.jarrow.j-optional::after { border-left-color:rgba(255,255,255,0.45); }
+.joptional-label { position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:9px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.55); white-space:nowrap; background:var(--blue); padding:2px 6px; border-radius:6px; border:1px solid rgba(255,255,255,0.2); }
+.jarrow-wrap { position:relative; display:flex; align-items:center; justify-content:center; }
+.laterals { margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.15); display:flex; flex-wrap:wrap; align-items:center; gap:8px; position:relative; z-index:1; }
+.laterals-label { font-size:10.5px; font-weight:500; text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,0.55); margin-right:4px; }
+.lateral-pill { font-size:11.5px; font-weight:400; color:var(--white); background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); padding:4px 10px; border-radius:14px; cursor:pointer; transition:background .15s,border-color .15s; font-family:var(--font); }
+.lateral-pill:hover { background:rgba(255,255,255,0.25); border-color:rgba(255,255,255,0.5); }
+.laterals-empty { font-size:11.5px; color:rgba(255,255,255,0.4); font-style:italic; }
+.laterals-note-label { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,0.85); background:rgba(255,255,255,0.08); padding:3px 8px; border-radius:6px; margin-right:4px; }
+.laterals-note { font-size:11.5px; color:rgba(255,255,255,0.7); font-style:italic; margin-right:4px; line-height:1.5; }
+
+/* ROLE SUMMARY */
+.role-summary { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:18px; font-size:13.5px; color:var(--gray-600); line-height:1.6; border-left:3px solid var(--blue); }
+.role-summary strong { color:var(--blue-dark); font-weight:500; display:block; margin-bottom:3px; }
+.role-summary.is-mg { border-left-color:var(--gold); }
+.role-summary.is-mg strong { color:var(--gold-dark); }
+
+/* ROLE COMPETENCIES */
+.legend { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+.leg { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--gray-600); }
+.ldot { width:9px; height:9px; border-radius:3px; flex-shrink:0; }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.col-header { padding:10px 14px; border-radius:var(--radius-sm) var(--radius-sm) 0 0; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.05em; }
+.col-now { background:var(--blue); color:var(--white); }
+.col-next { background:var(--blue-pale); color:var(--blue-dark); }
+.col-body { border:1px solid var(--gray-100); border-top:none; border-radius:0 0 var(--radius-sm) var(--radius-sm); background:var(--white); }
+.comp-row { padding:11px 14px; border-bottom:1px solid var(--gray-100); }
+.comp-row:last-child { border-bottom:none; }
+.comp-name { font-size:12.5px; font-weight:500; color:var(--gray-900); margin-bottom:4px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.comp-desc { font-size:12px; color:var(--gray-600); line-height:1.55; }
+.comp-na { font-size:12px; color:var(--gray-400); font-style:italic; }
+.badge { font-size:10px; padding:2px 7px; border-radius:10px; font-weight:400; white-space:nowrap; }
+.b-u { background:var(--blue-bg); color:var(--blue-dark); }
+.b-r { background:#EDF4FF; color:var(--blue-darker); border:1px solid var(--blue-pale); }
+.b-s { background:var(--gold-bg); color:var(--gold-dark); }
+.b-new { background:var(--gold-light); color:var(--gold-dark); font-weight:500; }
+
+/* ── HERO ── */
+.hero { position:relative; padding:8px 0 22px; margin-bottom:8px; }
+.hero-deco { position:absolute; top:-8px; right:-12px; width:120px; height:120px; pointer-events:none; opacity:0.5; }
+.hero-title { font-size:30px; font-weight:500; color:var(--gray-900); letter-spacing:-.025em; margin-bottom:6px; line-height:1.15; }
+.hero-subtitle { font-size:14px; color:var(--gray-600); max-width:780px; line-height:1.55; font-weight:400; }
+.hero-rule { height:1px; background:linear-gradient(90deg,var(--gray-200) 0%,transparent 100%); margin:22px 0 18px; }
+
+/* ── SECTION HEADER WITH ICON ── */
+.sec-h { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.sec-h-icon { width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.sec-h-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.09em; color:var(--gray-600); }
+.sec-h-rule { flex:1; height:1px; background:var(--gray-100); margin-left:6px; }
+
+/* ── NAVIGATE STEPS ── */
+.nav-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.nav-step { background:var(--blue-bg); border:1px solid var(--blue-pale); border-radius:var(--radius-sm); padding:14px 14px 13px; position:relative; }
+.nav-step-num { position:absolute; top:14px; left:14px; width:22px; height:22px; border-radius:50%; background:var(--blue); color:var(--white); font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+.nav-step-body { padding-left:32px; font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+.nav-step-body strong { color:var(--gray-900); font-weight:600; }
+
+/* ── ORG STRUCTURE INTRO ── */
+.org-intro { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
+.org-intro-card { padding:16px 18px 17px; border-radius:var(--radius-sm); border:1px solid; border-left-width:3px; }
+.org-intro-card.is-ic { background:linear-gradient(180deg,var(--blue-bg) 0%,var(--white) 100%); border-color:var(--blue-pale); border-left-color:var(--blue); }
+.org-intro-card.is-mg { background:linear-gradient(180deg,var(--gold-bg) 0%,var(--white) 100%); border-color:var(--gold-light); border-left-color:var(--gold); }
+.org-intro-title { font-size:14px; font-weight:600; margin-bottom:6px; letter-spacing:-.005em; }
+.org-intro-card.is-ic .org-intro-title { color:var(--blue-darker); }
+.org-intro-card.is-mg .org-intro-title { color:var(--gold-dark); }
+.org-intro-text { font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+
+/* ── WHAT YOU NEED TO KNOW ── */
+.wynk { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:24px; }
+.wynk-card { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius-sm); padding:14px 15px 15px; }
+.wynk-head { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+.wynk-title { font-size:13px; font-weight:600; color:var(--gray-900); }
+.wynk-anchor { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:2px 7px; border-radius:8px; background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.wynk-text { font-size:12px; color:var(--gray-600); line-height:1.55; }
+.wynk-text strong { color:var(--gray-900); font-weight:600; }
+
+/* ── ROLE COMPETENCIES — TYPES EXPLAINER ── */
+.types-intro { font-size:12.5px; color:var(--gray-600); line-height:1.55; padding:11px 14px; background:var(--blue-bg); border-left:3px solid var(--blue); border-radius:4px; margin-bottom:14px; }
+.types-grid { display:flex; flex-direction:column; gap:10px; }
+.type-card { background:var(--gray-50); border-radius:var(--radius-sm); padding:12px 14px 13px; border:1px solid var(--gray-100); border-left:3px solid; }
+.type-card.is-u { border-left-color:var(--blue-light); }
+.type-card.is-r { border-left-color:var(--blue); }
+.type-card.is-s { border-left-color:var(--gold); }
+.type-head { display:flex; align-items:center; gap:8px; margin-bottom:5px; flex-wrap:wrap; }
+.type-title { font-size:13px; font-weight:600; color:var(--gray-900); }
+.type-tag { font-size:9.5px; font-weight:600; text-transform:uppercase; letter-spacing:.07em; padding:2px 7px; border-radius:8px; }
+.type-tag.is-u { background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.type-tag.is-r { background:#EDF4FF; color:var(--blue-darker); border:1px solid var(--blue-pale); }
+.type-tag.is-s { background:var(--gold-bg); color:var(--gold-dark); border:1px solid var(--gold-light); }
+.type-text { font-size:12px; color:var(--gray-600); line-height:1.55; margin-bottom:6px; }
+.type-examples { font-size:11.5px; color:var(--gray-600); font-style:italic; }
+.type-examples strong { font-style:normal; font-weight:600; color:var(--gray-900); margin-right:4px; }
+
+/* ── CURRENT LEVEL ── */
+.curlev { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 19px; margin-bottom:18px; }
+.curlev-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.curlev-icon { width:36px; height:36px; border-radius:50%; background:var(--blue-bg); border:1px solid var(--blue-pale); display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.curlev-h-text { flex:1; min-width:0; }
+.curlev-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.curlev-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.curlev-rule { height:1px; background:var(--gray-100); margin-bottom:12px; }
+.curlev-card { background:var(--blue-bg); border:1px solid var(--blue-pale); border-left:3px solid var(--blue); border-radius:var(--radius-sm); padding:12px 14px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.curlev-card.is-mg { background:var(--gold-bg); border-color:var(--gold-light); border-left-color:var(--gold); }
+.curlev-pill { font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:3px 9px; border-radius:10px; background:var(--white); color:var(--blue-dark); border:1px solid var(--blue-pale); flex-shrink:0; }
+.curlev-card.is-mg .curlev-pill { color:var(--gold-dark); border-color:var(--gold-light); }
+.curlev-headline { font-size:13.5px; font-weight:600; color:var(--gray-900); flex-shrink:0; }
+.curlev-text { flex:1; min-width:200px; font-size:12.5px; color:var(--gray-600); line-height:1.55; }
+.curlev-text strong { color:var(--gray-900); font-weight:600; }
+
+/* ── PROGRESSION PATH ── */
+.prog { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 20px; margin-bottom:18px; }
+.prog-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.prog-icon { width:36px; height:36px; border-radius:50%; background:var(--blue-bg); border:1px solid var(--blue-pale); display:flex; align-items:center; justify-content:center; color:var(--blue); flex-shrink:0; }
+.prog-h-text { flex:1; min-width:0; }
+.prog-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.prog-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.prog-rule { height:1px; background:var(--gray-100); margin-bottom:14px; }
+.prog-intro { font-size:12.5px; color:var(--gray-600); line-height:1.55; margin-bottom:12px; max-width:780px; }
+.prog-types-link { display:inline-flex; align-items:center; gap:8px; margin-bottom:16px; padding:4px 4px 4px 0; cursor:pointer; user-select:none; }
+.prog-types-pill { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:3px 9px; border-radius:10px; background:var(--blue-bg); color:var(--blue-dark); border:1px solid var(--blue-pale); }
+.prog-types-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; }
+
+/* ── COMPETENCY GROUPS (by type) ── */
+.cmp-group { margin-bottom:16px; border-radius:var(--radius-sm); overflow:hidden; border:1px solid var(--gray-100); }
+.cmp-group:last-child { margin-bottom:0; }
+.cmp-group-banner { display:flex; align-items:center; gap:10px; padding:10px 14px; background:var(--blue-bg); border-bottom:1px solid var(--blue-pale); flex-wrap:wrap; }
+.cmp-group.is-s .cmp-group-banner { background:var(--gold-bg); border-bottom-color:var(--gold-light); }
+.cmp-group-title { font-size:12.5px; font-weight:600; color:var(--blue-darker); letter-spacing:-.005em; }
+.cmp-group.is-s .cmp-group-title { color:var(--gold-dark); }
+.cmp-group-hint { font-size:11.5px; color:var(--gray-600); font-style:italic; flex:1; min-width:120px; }
+.cmp-group-count { font-size:10.5px; font-weight:600; color:var(--gray-600); background:var(--white); padding:2px 8px; border-radius:10px; border:1px solid var(--gray-200); flex-shrink:0; }
+.cmp-group-body { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.cmp-group-col { padding:0; }
+.cmp-group-col-h { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; padding:9px 14px 8px; background:var(--white); }
+.cmp-group-col.is-now .cmp-group-col-h { color:var(--blue); border-bottom:1px solid var(--gray-100); }
+.cmp-group-col.is-next .cmp-group-col-h { color:var(--gold-dark); border-bottom:1px solid var(--gray-100); background:var(--gold-bg); }
+.cmp-group-col .comp-row { padding:11px 14px; border-bottom:1px solid var(--gray-100); }
+.cmp-group-col .comp-row:last-child { border-bottom:none; }
+
+/* ── NEXT ROLE ── */
+.nextrole { background:var(--white); border:1px solid var(--gray-100); border-radius:var(--radius); padding:18px 20px 20px; margin-bottom:0; }
+.nextrole-h { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.nextrole-icon { width:36px; height:36px; border-radius:50%; background:var(--gold-bg); border:1px solid var(--gold-light); display:flex; align-items:center; justify-content:center; color:var(--gold-dark); flex-shrink:0; }
+.nextrole-h-text { flex:1; min-width:0; }
+.nextrole-h-title { font-size:17px; font-weight:600; color:var(--gray-900); letter-spacing:-.01em; line-height:1.2; }
+.nextrole-h-sub { font-size:12px; color:var(--gray-600); margin-top:2px; }
+.nextrole-rule { height:1px; background:var(--gray-100); margin-bottom:14px; }
+.nextrole-path { background:var(--blue); border-radius:var(--radius-sm); padding:18px 20px; position:relative; overflow:hidden; margin-bottom:16px; }
+.nextrole-path.is-mg { background:linear-gradient(135deg,var(--blue) 0%,var(--blue-dark) 100%); }
+.nextrole-path .blob { background:rgba(255,255,255,0.06); }
+.nextrole-path-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:rgba(255,255,255,0.55); margin-bottom:14px; position:relative; z-index:1; }
+.nextrole-path-flow { display:flex; align-items:center; gap:0; position:relative; z-index:1; }
+.nrp-step { display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+.nrp-circle { width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; flex-shrink:0; }
+.nrp-circle.current { background:var(--white); color:var(--blue); border:2px solid var(--white); }
+.nrp-circle.next { background:rgba(255,255,255,0.3); color:var(--white); border:2px solid rgba(255,255,255,0.6); }
+.nrp-label { font-size:10.5px; color:var(--white); text-align:center; margin-top:8px; max-width:110px; line-height:1.35; font-weight:500; }
+.nrp-label.next { color:rgba(255,255,255,0.85); }
+.nrp-arrow { width:28px; height:2px; background:rgba(255,255,255,0.45); flex-shrink:0; position:relative; margin-bottom:24px; }
+.nrp-arrow::after { content:''; position:absolute; right:-5px; top:-4px; border-left:8px solid rgba(255,255,255,0.45); border-top:5px solid transparent; border-bottom:5px solid transparent; }
+
+.nextrole-detail { background:var(--gold-bg); border:1px solid var(--gold-light); border-left:3px solid var(--gold); border-radius:var(--radius-sm); padding:16px 18px 18px; position:relative; overflow:hidden; }
+.nextrole-detail-deco { position:absolute; top:-30px; right:-30px; width:120px; height:120px; border-radius:50%; background:rgba(201,169,110,0.08); pointer-events:none; }
+.nextrole-detail-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-dark); margin-bottom:8px; display:flex; align-items:center; gap:6px; position:relative; z-index:1; }
+.nextrole-detail-arrow { font-size:13px; }
+.nextrole-detail-title { font-size:21px; font-weight:600; color:var(--gray-900); letter-spacing:-.015em; margin-bottom:6px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; position:relative; z-index:1; }
+.nextrole-level-pill { font-size:10.5px; font-weight:600; color:var(--white); background:var(--gray-900); padding:3px 9px; border-radius:10px; letter-spacing:.02em; }
+.nextrole-detail-desc { font-size:13px; color:var(--gray-600); line-height:1.6; margin-bottom:14px; max-width:780px; position:relative; z-index:1; }
+.highlights { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; position:relative; z-index:1; }
+.highlight-box { background:var(--white); border:1px solid var(--gold-light); border-radius:var(--radius-sm); padding:11px 12px 12px; font-size:11.5px; color:var(--gray-600); line-height:1.5; }
+.highlight-box::before { content:'→'; color:var(--gold-dark); margin-right:5px; font-weight:600; }
+.highlight-box strong { color:var(--gray-900); font-weight:600; }
+.focus-block { padding-top:12px; border-top:1px dashed var(--gold-light); position:relative; z-index:1; }
+.focus-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--gold-dark); margin-bottom:8px; }
+.focus-badges { display:flex; flex-wrap:wrap; gap:7px; }
+.focus-badge { font-size:11.5px; font-weight:500; color:var(--gray-900); background:var(--white); padding:4px 11px; border-radius:14px; border:1px solid var(--gold-light); cursor:default; }
+
+/* ── ALSO-RELEVANT: tweak legacy comparison row width inside groups ── */
+.cmp-group-col .comp-row .comp-na { font-size:12px; color:var(--gray-400); font-style:italic; }
+
+@media (max-width:850px) {
+  .paths-container { grid-template-columns:1fr; }
+  .ld-grid,.ld-grid.cols-2,.cmp-grid-2,.cmp-grid-3 { grid-template-columns:1fr; }
+  .nav-steps, .wynk { grid-template-columns:1fr; }
+  .org-intro { grid-template-columns:1fr; }
+  .highlights { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:700px) {
+  .comparison { grid-template-columns:1fr; }
+  .cmp-group-body { grid-template-columns:1fr; }
+  .cmp-group-col.is-next .cmp-group-col-h { border-top:1px solid var(--gray-100); }
+  .header-inner { padding:14px 20px; }
+  .container { padding:16px 16px 40px; }
+  .gate-card { padding:32px 24px 28px; }
+  .panel-hint { display:none; }
+  .hero-title { font-size:24px; }
+  .highlights { grid-template-columns:1fr; }
+  .nextrole-detail-title { font-size:18px; }
+  .curlev, .prog, .nextrole { padding:14px 16px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate-bg">
+    <div class="gate-blob gb1"></div><div class="gate-blob gb2"></div><div class="gate-blob gb3"></div>
+    <svg class="gate-deco-tl" width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 3 L26 22 L45 24 L26 26 L24 45 L22 26 L3 24 L22 22 Z" stroke="#C9A96E" stroke-width="1" fill="none"/></svg>
+    <svg class="gate-deco-br" width="80" height="40" viewBox="0 0 80 40" fill="none"><path d="M4 20 Q20 4 40 20 Q60 36 76 20" stroke="#C9A96E" stroke-width="1" fill="none"/><path d="M12 28 Q28 12 48 28" stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.5"/></svg>
+  </div>
+  <div class="gate-card">
+    <div class="gate-logo">amenitiz</div>
+    <div class="gate-title">Career Compass</div>
+    <div class="gate-sub">Sign in with your Amenitiz email to access your career framework.</div>
+    <div class="gate-field"><label class="gate-label" for="gate-email">Work email</label><input class="gate-input" type="email" id="gate-email" placeholder="you@amenitiz.com" autocomplete="email"></div>
+    <div class="gate-field"><label class="gate-label" for="gate-password">Password</label><input class="gate-input" type="password" id="gate-password" placeholder="••••••••••••" autocomplete="current-password"></div>
+    <div class="gate-error" id="gate-error"></div>
+    <button class="gate-btn" id="gate-submit">Access Career Compass</button>
+    <div class="gate-hint">Access restricted to @amenitiz.com accounts</div>
+  </div>
+</div>
+
+<div id="app">
+<header>
+  <div class="header-bg">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div>
+    <svg class="deco-svg" width="60" height="60" viewBox="0 0 60 60" fill="none"><path d="M30 4 L32 28 L56 30 L32 32 L30 56 L28 32 L4 30 L28 28 Z" stroke="#C9A96E" stroke-width="1" fill="none" opacity="0.6"/></svg>
+  </div>
+  <div class="header-inner">
+    <div class="logo">amenitiz</div>
+    <div class="header-right">
+      <div class="header-tag">career compass — product</div>
+      <button class="logout-btn" id="logout-btn">sign out</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <svg class="hero-deco" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="58" stroke="#C9A96E" stroke-width="0.6" fill="none" opacity="0.4"/>
+      <circle cx="60" cy="60" r="40" stroke="#C9A96E" stroke-width="0.6" fill="none" opacity="0.3"/>
+      <path d="M60 8 L62 56 L108 60 L62 62 L60 110 L58 62 L12 60 L58 56 Z" stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.45"/>
+    </svg>
+    <div class="hero-title">Career Compass — Product</div>
+    <div class="hero-subtitle">A clear view of where you are in your Product career — across Product Management and Product Design — where you can grow next, and what's expected at every step.</div>
+  </div>
+  <div class="hero-rule"></div>
+
+  <!-- HOW TO NAVIGATE -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="currentColor" stroke-width="1.3"/><path d="M9 4 L10.5 8 L9 12 L7.5 8 Z" fill="currentColor" opacity="0.6"/></svg></div>
+    <span class="sec-h-label">How to navigate the compass</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="nav-steps">
+    <div class="nav-step"><div class="nav-step-num">1</div><div class="nav-step-body"><strong>Pick your role.</strong> Click any role card in the IC or Manager grid below. The compass adapts to show what's expected at your level.</div></div>
+    <div class="nav-step"><div class="nav-step-num">2</div><div class="nav-step-body"><strong>Explore your path.</strong> See where you are now, what comes next in your career, and which competencies define the progression.</div></div>
+    <div class="nav-step"><div class="nav-step-num">3</div><div class="nav-step-body"><strong>Use the reference.</strong> Level definitions and Core Competencies (universal across Amenitiz) are available in the reference panels below.</div></div>
+  </div>
+
+  <!-- YOUR ORGANIZATIONAL STRUCTURE -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="2" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="2" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="10" y="10" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg></div>
+    <span class="sec-h-label">Your organizational structure</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="org-intro">
+    <div class="org-intro-card is-ic">
+      <div class="org-intro-title">Individual Contributor (IC)</div>
+      <div class="org-intro-text">Go deep in your craft across 2 tracks — Product Management and Product Design. Growth means deepening your craft and expanding scope. Both tracks extend to IC5 (Principal / Lead). Moving onto the manager track is an <strong>optional</strong> path, not an automatic next step — most ICs make their craft their long-term home.</div>
+    </div>
+    <div class="org-intro-card is-mg">
+      <div class="org-intro-title">Manager track</div>
+      <div class="org-intro-text">Lead the Product organisation. A Lead Product Designer (M4) leads the design team; a Head of Product (M5) oversees both Product Management and Product Design; a Chief Product Officer (VP) sits at the top. The Product leadership at Amenitiz is lean by design — leverage comes from a small number of senior leaders, not a deep middle layer.</div>
+    </div>
+  </div>
+  <div class="paths-container" id="pathsContainer"></div>
+
+  <!-- WHAT YOU NEED TO KNOW -->
+  <div class="sec-h">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3 L3 15 L9 13 L15 15 L15 3 L9 5 L3 3 Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 5 L9 13" stroke="currentColor" stroke-width="1.3"/></svg></div>
+    <span class="sec-h-label">What you need to know</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="wynk">
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Level Definition</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Each level (IC2, IC3, M3, etc.) has a clear scope and impact expectation. <strong>Universal across Amenitiz</strong> — an IC3 in Care maps to an IC3 anywhere else in the company.</div>
+    </div>
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Core Competencies</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Four company-wide behaviours expected of everyone. They appear in every performance review and evolve in expectation as you grow in level.</div>
+    </div>
+    <div class="wynk-card">
+      <div class="wynk-head"><div class="wynk-title">Role Competencies</div><span class="wynk-anchor">below</span></div>
+      <div class="wynk-text">Specific to your role and track — the technical and leadership skills that define excellence in your discipline. Grouped by type: <strong>Universal, Role-specific, Seniority-gated</strong>.</div>
+    </div>
+  </div>
+
+  <!-- 2) LEVEL DEFINITION (collapsible — opens when clicking a level on the left) -->
+  <div class="panel" id="ldPanel">
+    <div class="panel-header" data-target="ldPanel">
+      <span class="panel-icon">Level Definition</span>
+      <span class="panel-title" id="ldTitle"></span>
+      <span class="panel-hint">click a level on the left, or this header, to open</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body">
+      <div class="panel-inner" id="ldInner"></div>
+    </div>
+  </div>
+
+  <!-- 3) CORE COMPETENCIES (collapsible — tabs Core / Manager Persona) -->
+  <div class="panel" id="cmpPanel">
+    <div class="panel-header" data-target="cmpPanel">
+      <span class="panel-icon">Core Competencies</span>
+      <span class="panel-title" id="cmpTitle"></span>
+      <span class="panel-hint">click a tab below to switch</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body">
+      <div class="panel-inner">
+        <div class="cmp-tabs" id="cmpTabs"></div>
+        <div id="cmpContents"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) ROLE COMPETENCIES — UNDERSTANDING THE TYPES (collapsible) -->
+  <div class="panel" id="typesPanel">
+    <div class="panel-header" data-target="typesPanel">
+      <span class="panel-icon">Role Competencies — Types</span>
+      <span class="panel-title"><span class="panel-title-strong">Understanding the three categories</span> · Universal · Role-specific · Seniority-gated</span>
+      <span class="panel-hint">click to learn how role competencies are grouped</span>
+      <span class="panel-chevron"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </div>
+    <div class="panel-body">
+      <div class="panel-inner">
+        <div class="types-intro">Role competencies are grouped by type to help you understand what's expected universally, what's specific to your craft, and what unlocks as you grow in seniority.</div>
+        <div class="types-grid">
+          <div class="type-card is-u">
+            <div class="type-head"><div class="type-title">The foundations</div><span class="type-tag is-u">Universal</span></div>
+            <div class="type-text">Expected at every role at Amenitiz, regardless of track or seniority. The company's shared baseline — what makes someone effective here, no matter what they do.</div>
+            <div class="type-examples"><strong>Examples:</strong> Customer Centricity · Business Acumen · Operational Excellence · Analytical Thinking</div>
+          </div>
+          <div class="type-card is-r">
+            <div class="type-head"><div class="type-title">Your craft</div><span class="type-tag is-r">Role-specific</span></div>
+            <div class="type-text">The technical and functional skills unique to your discipline. As you grow within a track, you go deeper here — this is what defines your expertise.</div>
+            <div class="type-examples"><strong>Examples:</strong> Product Discovery · Product Strategy & Roadmapping · Visual & Interaction Design · UX Research · Design Systems</div>
+          </div>
+          <div class="type-card is-s">
+            <div class="type-head"><div class="type-title">Leadership edge</div><span class="type-tag is-s">Seniority-gated</span></div>
+            <div class="type-text">Unlock as you grow into broader scope — typically from IC3 upward. About influence, mentorship and strategy. Often the difference between executing well and leading a function.</div>
+            <div class="type-examples"><strong>Examples:</strong> Influence & Persuasion · Relationship Management · Strategic Thinking · Mentoring</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4) YOUR CURRENT LEVEL -->
+  <div class="curlev" id="curlev">
+    <div class="curlev-h">
+      <div class="curlev-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2" fill="currentColor"/></svg></div>
+      <div class="curlev-h-text">
+        <div class="curlev-h-title">Your current level</div>
+        <div class="curlev-h-sub">Where you are today</div>
+      </div>
+    </div>
+    <div class="curlev-rule"></div>
+    <div class="curlev-card" id="curlevCard"></div>
+  </div>
+
+  <!-- 5) YOUR PROGRESSION PATH (grouped by type) -->
+  <div class="prog">
+    <div class="prog-h">
+      <div class="prog-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 14 L5 10 L8 12 L11 6 L14 8 L16 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="prog-h-text">
+        <div class="prog-h-title">Your progression path</div>
+        <div class="prog-h-sub">What you do now and what comes next at each competency</div>
+      </div>
+    </div>
+    <div class="prog-rule"></div>
+    <div class="prog-intro">These are the specific skills and behaviours we expect at your role. Each competency shows where you are now and what's expected at the next level. Used in performance reviews alongside Core Competencies.</div>
+    <div class="prog-types-link" onclick="document.getElementById('typesPanel').classList.add('is-open'); document.getElementById('typesPanel').scrollIntoView({behavior:'smooth',block:'start'});">
+      <span class="prog-types-pill">Role Competencies — Understanding the Types</span>
+      <span class="prog-types-hint">— tap to see how competencies are grouped</span>
+    </div>
+    <div id="progGroups"></div>
+  </div>
+
+  <!-- 8) YOUR NEXT ROLE -->
+  <div class="nextrole" id="nextroleBlock">
+    <div class="nextrole-h">
+      <div class="nextrole-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9 L14 9 M10 5 L14 9 L10 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+      <div class="nextrole-h-text">
+        <div class="nextrole-h-title">Your next role</div>
+        <div class="nextrole-h-sub">Ready to look ahead? Here's the big picture of what changes</div>
+      </div>
+    </div>
+    <div class="nextrole-rule"></div>
+    <div class="nextrole-path" id="nextrolePath"></div>
+    <div class="nextrole-detail" id="nextroleDetail"></div>
+  </div>
+
+  <!-- 7) YOUR FULL CAREER PATH (moved below "Your next role") -->
+  <div class="sec-h" style="margin-top:22px;">
+    <div class="sec-h-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 9 L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="3.5" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="white"/><circle cx="9" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="currentColor"/><circle cx="14.5" cy="9" r="2" stroke="currentColor" stroke-width="1.3" fill="white"/></svg></div>
+    <span class="sec-h-label">Your full career path</span>
+    <span class="sec-h-rule"></span>
+  </div>
+  <div class="journey-card">
+    <div class="blob jb1"></div><div class="blob jb2"></div>
+    <svg class="journey-deco" width="50" height="50" viewBox="0 0 50 50" fill="none"><path d="M10 25 Q18 8 25 25 Q32 42 40 25" stroke="#C9A96E" stroke-width="1.2" fill="none"/><path d="M15 35 Q22 18 30 35" stroke="#C9A96E" stroke-width="1" fill="none" opacity="0.5"/></svg>
+    <div class="journey-label">all stops on your track — click any step to jump there</div>
+    <div class="journey" id="journey"></div>
+    <div class="laterals" id="lateralsRow" style="display:none"></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+// ── AUTH ──
+const PASS='Raisethebar', DOMAIN='@amenitiz.com', SESSION_KEY='cc_product_auth';
+function checkSession() { return sessionStorage.getItem(SESSION_KEY)==='1'; }
+function unlock() { sessionStorage.setItem(SESSION_KEY,'1'); document.getElementById('gate').classList.add('hidden'); document.getElementById('app').classList.add('visible'); }
+function lock() { sessionStorage.removeItem(SESSION_KEY); document.getElementById('gate').classList.remove('hidden'); document.getElementById('app').classList.remove('visible'); document.getElementById('gate-email').value=''; document.getElementById('gate-password').value=''; document.getElementById('gate-error').textContent=''; }
+document.getElementById('gate-submit').addEventListener('click', function() {
+  const email=document.getElementById('gate-email').value.trim().toLowerCase();
+  const pass=document.getElementById('gate-password').value;
+  const errEl=document.getElementById('gate-error'), emailEl=document.getElementById('gate-email'), passEl=document.getElementById('gate-password');
+  emailEl.classList.remove('error'); passEl.classList.remove('error'); errEl.textContent='';
+  if (!email.endsWith(DOMAIN)) { emailEl.classList.add('error'); errEl.textContent='Please use your @amenitiz.com email address.'; return; }
+  if (pass!==PASS) { passEl.classList.add('error'); errEl.textContent='Incorrect password. Please try again.'; return; }
+  unlock();
+});
+['gate-email','gate-password'].forEach(id => { document.getElementById(id).addEventListener('keydown', function(e) { if (e.key==='Enter') document.getElementById('gate-submit').click(); }); });
+document.getElementById('logout-btn').addEventListener('click', lock);
+if (checkSession()) unlock();
+
+// ── DATA ──
+
+const roles = {"product_manager":{"label":"Product Manager","level":"IC3","track":"IC","nextId":"sr_product_manager","nextLabel":"Senior Product Manager","nextLevel":"IC4","journeyIds":["product_manager","sr_product_manager","principal_product_manager","head_of_product","cpo"],"summary":"Owns a product area end-to-end. Discovers customer problems, defines what to build and why, and partners with Engineering and Design to ship outcomes. Translates business strategy into a focused roadmap and ensures the team delivers measurable impact for independent hoteliers.","competencies":[{"name":"Business Acumen","type":"Universal","now":"Understands Amenitiz's commercial model and the hospitality SaaS market. Connects product decisions to key business metrics (ARR, retention, activation, NRR).","next":"Reads the business deeply enough to anticipate where product investment moves the needle. Brings a commercial lens to roadmap prioritisation."},{"name":"Customer Centricity","type":"Universal","now":"Talks to hoteliers regularly. Synthesises feedback into clear problem statements. Focuses on outcomes for the user, not just shipping features.","next":"Proactively surfaces unarticulated customer needs. Builds a deep, opinionated view of the hotelier persona that the team can act on."},{"name":"Analytical Thinking","type":"Universal","now":"Uses product data (Mixpanel, dashboards) and customer evidence to inform decisions. Writes clear hypotheses before building.","next":"Defines what to measure for the area. Builds frameworks that connect product metrics to business outcomes."},{"name":"Influence & Persuasion","type":"Universal","now":"Communicates trade-offs clearly. Gains alignment from Engineering, Design and adjacent teams on what to build next.","next":"Persuades senior stakeholders through structured arguments and evidence. Lands difficult prioritisation calls without losing trust."},{"name":"Product Discovery","type":"Role-specific","now":"Runs structured discovery: interviews, usability tests, problem framing. Distinguishes between symptoms and root causes before scoping solutions.","next":"Owns the discovery rhythm for the area. Designs discovery programmes that de-risk bigger bets and inform multi-quarter direction."},{"name":"Product Strategy & Roadmapping","type":"Role-specific","now":"Owns the roadmap for one product area. Sequences work against clear goals. Says no with reasoning when needed.","next":"Shapes multi-quarter strategy for the area. Connects the roadmap to a clear thesis about where the market and customer are going."},{"name":"Execution & Delivery","type":"Role-specific","now":"Runs the squad's rituals (planning, refinement, reviews). Unblocks the team. Ships on a predictable cadence with quality.","next":"Optimises the team's execution model. Identifies systemic blockers and lands process improvements that compound across squads."},{"name":"Data-Driven Decision Making","type":"Role-specific","now":"Defines success metrics for each initiative. Designs experiments and reads results without overclaiming.","next":"Builds the measurement model for the area. Trusts and challenges data — knows when to ship despite signal noise."},{"name":"Cross-functional Partnership","type":"Role-specific","now":"Partners tightly with Engineering and Design. Engages Marketing, Sales, Care and Onboarding before launches.","next":"Becomes the trusted product partner for adjacent teams. Anticipates their needs and proactively brings them in."}]},"sr_product_manager":{"label":"Senior Product Manager","level":"IC4","track":"IC","nextId":"sr_product_manager_i","nextLabel":"Senior Product Manager I","nextLevel":"IC5","journeyIds":["product_manager","sr_product_manager","sr_product_manager_i","principal_product_manager","head_of_product","cpo"],"summary":"Owns a critical product area or a complex multi-squad initiative. Sets the strategy for the area, raises the bar on discovery and execution, and mentors PMs across the team. Acts as a trusted product partner to senior leadership and a multiplier on the wider team's output.","competencies":[{"name":"Business Acumen","type":"Universal","now":"Reads the business deeply. Anticipates how product decisions move ARR, retention and NRR. Brings a commercial lens to area strategy.","next":"Connects the product area to company-level economics. Trusted by Finance and GTM as a strategic peer on roadmap trade-offs."},{"name":"Customer Centricity","type":"Universal","now":"Holds a deep, opinionated view of the hotelier persona. Proactively surfaces unarticulated needs and turns them into product bets.","next":"Sets the standard for customer understanding across the team. Designs the team's discovery operating model."},{"name":"Analytical Thinking","type":"Universal","now":"Defines the measurement model for the area. Connects product metrics to business outcomes. Designs experiments that resolve real uncertainty.","next":"Shapes what the company measures about product success. Anticipates analytical needs before they're requested."},{"name":"Influence & Persuasion","type":"Universal","now":"Persuades senior stakeholders through structured arguments. Lands difficult prioritisation calls without losing trust.","next":"Influences at executive level. Owns the narrative for the area to the leadership team and the board."},{"name":"Product Strategy & Roadmapping","type":"Role-specific","now":"Owns multi-quarter strategy for a critical area. Connects roadmap to a clear thesis about market and customer evolution.","next":"Shapes strategy across multiple product areas. Frames bets that don't yet exist on the roadmap and brings the team along."},{"name":"Product Discovery","type":"Role-specific","now":"Designs discovery programmes that de-risk bigger bets and inform multi-quarter direction.","next":"Sets the discovery standard for the team. Coaches PMs on framing the right problems, not just running the right rituals."},{"name":"Execution & Delivery","type":"Role-specific","now":"Identifies systemic execution blockers across squads. Lands process improvements that compound team velocity.","next":"Designs the execution operating model. Becomes the reference for how Product runs at scale."},{"name":"Strategic Thinking","type":"Seniority-gated","now":"Aligns the area's bets with company strategy. Anticipates 12-18 month direction for the product area.","next":"Translates company strategy into a multi-year product thesis. Anticipates inflection points in the market and customer behaviour."},{"name":"Mentoring & Player-Coach","type":"Seniority-gated","now":"Mentors PMs through embedded coaching on discovery, framing and stakeholder management. Acts as a reference for the craft.","next":"Becomes the multiplier on team output. Develops mid-level PMs through structured coaching — mentoring is a primary lever."},{"name":"Relationship Management","type":"Seniority-gated","now":"Maintains trusted relationships across Engineering, Design, GTM and leadership. Sustained credibility through multiple cycles.","next":"Long-term product partner of choice for senior leaders. Trust compounds across business cycles."}]},"sr_product_manager_i":{"label":"Senior Product Manager I","level":"IC5","track":"IC","nextId":"principal_product_manager","nextLabel":"Principal Product Manager","nextLevel":"IC5","journeyIds":["product_manager","sr_product_manager","sr_product_manager_i","principal_product_manager","head_of_product","cpo"],"summary":"Top-of-track Senior PM. Owns the most ambiguous or strategically critical product areas at Amenitiz. Drives multi-quarter strategy with strong autonomy, coaches PMs across the team and shapes how Product partners with adjacent functions. Peer to Principal PM in seniority — typically owns a flagship area or platform surface end-to-end.","competencies":[{"name":"Business Acumen","type":"Universal","now":"Connects the product area to company-level economics. Trusted by Finance and GTM as a strategic peer on roadmap trade-offs.","next":"Shapes commercial decisions from a product lens — not just supports them. Brings the product perspective into company-level strategy."},{"name":"Customer Centricity","type":"Universal","now":"Sets the standard for customer understanding across the team. Owns the team's discovery operating model.","next":"Defines how Amenitiz listens, learns and decides from customer signal at scale."},{"name":"Analytical Thinking","type":"Universal","now":"Shapes what the company measures about product success. Anticipates analytical needs before they're requested.","next":"Defines the analytical lens that informs strategic product decisions at the highest level."},{"name":"Influence & Persuasion","type":"Universal","now":"Influences at executive level. Owns the narrative for the area to the leadership team and the board.","next":"Trusted by the C-suite on the hardest product trade-offs. Influences company strategy without formal authority."},{"name":"Product Strategy & Roadmapping","type":"Role-specific","now":"Shapes strategy across multiple product areas. Frames bets that don't yet exist on the roadmap and brings the team along.","next":"Defines the multi-year thesis for a flagship surface. Anticipates platform inflection points before they happen."},{"name":"Product Discovery","type":"Role-specific","now":"Sets the discovery standard for the team. Coaches PMs on framing the right problems.","next":"Designs Amenitiz's product discovery muscle. Brings frontier practices (continuous discovery, opportunity solution trees, JTBD) into the company."},{"name":"Execution & Delivery","type":"Role-specific","now":"Designs the execution operating model. Becomes the reference for how Product runs at scale.","next":"Sets Product execution standards company-wide. Drives velocity and quality through frameworks, not just example."},{"name":"Strategic Thinking","type":"Seniority-gated","now":"Translates company strategy into a multi-year product thesis. Anticipates market and customer inflection points.","next":"Becomes a peer to the business in shaping company strategy. Product insight drives commercial direction, not just supports it."},{"name":"Mentoring & Player-Coach","type":"Seniority-gated","now":"Develops mid-level and senior PMs through embedded coaching. Builds the craft at scale.","next":"Builds the next generation of Product leaders through coaching, frameworks and embedded support."},{"name":"Relationship Management","type":"Seniority-gated","now":"Long-term product partner of choice for senior leaders. Trust compounds across business cycles.","next":"Sustains executive-level partnerships. Becomes part of the leadership conversation, not external to it."}]},"principal_product_manager":{"label":"Principal Product Manager","level":"IC5","track":"IC","nextId":"","nextLabel":"—","nextLevel":"—","journeyIds":["product_manager","sr_product_manager","sr_product_manager_i","principal_product_manager","head_of_product","cpo"],"summary":"Most senior IC on the Product Management track. Shapes the multi-year product thesis for a major surface area or the whole platform. Frames bets that don't yet exist on the roadmap. Trusted by the CPO and the executive team as a strategic peer on product direction. Drives leverage through coaching senior PMs and influencing without authority.","competencies":[{"name":"Business Acumen","type":"Universal","now":"Connects product to company-level economics. Trusted by Finance and GTM as a strategic peer on roadmap trade-offs.","next":"Shapes commercial strategy from a product lens. Brings the product perspective to board-level conversations on growth and market positioning."},{"name":"Customer Centricity","type":"Universal","now":"Sets the standard for customer understanding across the team. Owns the team's discovery operating model.","next":"Defines the company's product philosophy on customer-centricity. Sets how Amenitiz listens, learns and decides at scale."},{"name":"Analytical Thinking","type":"Universal","now":"Shapes what the company measures about product success. Anticipates analytical needs before they're requested.","next":"Defines the analytical lens that informs strategic product decisions at the highest level."},{"name":"Influence & Persuasion","type":"Universal","now":"Influences at executive level. Owns the narrative for the area to the leadership team and the board.","next":"Trusted by the C-suite on the hardest product trade-offs. Influences company strategy without formal authority."},{"name":"Product Strategy & Roadmapping","type":"Role-specific","now":"Shapes strategy across multiple product areas. Frames bets that don't yet exist and brings the team along.","next":"Defines the multi-year product thesis. Anticipates platform inflection points before they happen."},{"name":"Product Discovery","type":"Role-specific","now":"Sets the discovery standard for the team. Coaches PMs on framing the right problems.","next":"Designs the company's product discovery muscle. Brings frontier practices (continuous discovery, opportunity solution trees, JTBD) into Amenitiz."},{"name":"Strategic Thinking","type":"Seniority-gated","now":"Translates company strategy into a multi-year product thesis. Anticipates market and customer inflection points.","next":"Becomes a peer to the business in shaping company strategy. Product insight drives commercial direction, not just supports it."},{"name":"Mentoring & Player-Coach","type":"Seniority-gated","now":"Develops mid-level and senior PMs through embedded coaching. Builds the craft at scale.","next":"Builds the next generation of Product leaders — through coaching, frameworks and embedded support across squads."},{"name":"Relationship Management","type":"Seniority-gated","now":"Long-term product partner of choice for senior leaders. Trust compounds across business cycles.","next":"Sustains executive-level partnerships. Becomes part of the leadership conversation, not external to it."},{"name":"Innovation Mindset","type":"Universal","now":"Brings emerging product practices into the company (continuous discovery, opportunity solution trees, AI integration).","next":"Drives the company's product innovation agenda. Tests emerging practices before they become mainstream in SaaS."}]},"product_designer":{"label":"Product Designer","level":"IC2","track":"IC","nextId":"sr_product_designer","nextLabel":"Senior Product Designer","nextLevel":"IC3","journeyIds":["product_designer","sr_product_designer","sr_product_designer_i","lead_product_designer","head_of_product","cpo"],"summary":"Designs flows and interfaces for parts of the Amenitiz platform. Owns the end-to-end design of clearly scoped features — from user research to UI delivery. Partners with PMs and engineers to ship intuitive, on-brand experiences. Contributes to the design system.","competencies":[{"name":"Business Acumen","type":"Universal","now":"Understands how Amenitiz makes money and what hoteliers value. Aware of activation, retention and other key product metrics.","next":"Connects design decisions to business outcomes. Articulates the value of design choices in commercial language."},{"name":"Customer Centricity","type":"Universal","now":"Actively listens in user interviews. Designs with empathy for hoteliers' day-to-day reality (time-pressed, non-technical).","next":"Proactively brings the customer voice into product decisions. Spots usability gaps before they ship."},{"name":"Analytical Thinking","type":"Universal","now":"Uses qualitative research and basic product metrics to inform design choices. Reviews session recordings.","next":"Triangulates qualitative and quantitative data to validate design decisions. Defines success metrics for design work."},{"name":"Visual & Interaction Design","type":"Role-specific","now":"Produces clean, accessible UI consistent with the design system. Handles standard interaction patterns confidently.","next":"Designs novel, on-brand patterns when the system doesn't cover the case. Raises the visual and interaction quality bar."},{"name":"UX Research & Discovery","type":"Role-specific","now":"Runs usability tests and structured interviews under guidance. Synthesises findings into actionable insights.","next":"Designs research plans independently. Chooses the right method for the question and runs end-to-end discovery."},{"name":"Prototyping","type":"Role-specific","now":"Builds Figma prototypes to test flows with users and align stakeholders. Iterates quickly.","next":"Builds high-fidelity, interactive prototypes that resolve real product uncertainty. Knows when low-fi is enough."},{"name":"Design Systems","type":"Role-specific","now":"Uses the Amenitiz design system consistently. Reports gaps and inconsistencies. Reuses components instead of rebuilding.","next":"Contributes new components and patterns to the system. Helps document and evangelise its use."},{"name":"Cross-functional Collaboration","type":"Role-specific","now":"Partners daily with the squad PM and engineers. Shares early, integrates feedback well.","next":"Acts as a strong creative partner across roles. Brings clarity to ambiguous problems through structured collaboration."}]},"sr_product_designer":{"label":"Senior Product Designer","level":"IC3","track":"IC","nextId":"sr_product_designer_i","nextLabel":"Senior Product Designer I","nextLevel":"IC4","journeyIds":["product_designer","sr_product_designer","sr_product_designer_i","lead_product_designer","head_of_product","cpo"],"summary":"Owns the design of larger, more ambiguous product surface areas. Drives the design narrative end-to-end — discovery, exploration, validation, hand-off. Mentors junior designers. Acts as a craft reference and a thought partner to the PM on strategy.","competencies":[{"name":"Business Acumen","type":"Universal","now":"Connects design decisions to business outcomes. Articulates design value in commercial language.","next":"Anticipates how design investment moves business metrics. Trusted by PMs as a strategic peer."},{"name":"Customer Centricity","type":"Universal","now":"Proactively brings the customer voice into product decisions. Spots usability gaps before they ship.","next":"Sets the standard for customer-centred design on the team. Embeds research practice into the squad's rituals."},{"name":"Analytical Thinking","type":"Universal","now":"Triangulates qualitative and quantitative data. Defines success metrics for design work.","next":"Builds the measurement framework for design quality across surfaces. Influences what the team measures."},{"name":"Visual & Interaction Design","type":"Role-specific","now":"Designs novel, on-brand patterns when the system doesn't cover the case. Raises the visual and interaction quality bar.","next":"Sets the visual and interaction standard for the team. Drives quality through critique and frameworks."},{"name":"UX Research & Discovery","type":"Role-specific","now":"Designs research plans independently. Chooses the right method for the question.","next":"Designs multi-phase research programmes that resolve strategic product uncertainty. Coaches the team on method."},{"name":"Prototyping","type":"Role-specific","now":"Builds high-fidelity prototypes that resolve real uncertainty. Knows when low-fi is enough.","next":"Sets prototyping standards. Pioneers new prototyping approaches (AI-assisted, code-prototypes) where they raise leverage."},{"name":"Design Systems","type":"Role-specific","now":"Contributes components and patterns to the system. Helps document and evangelise its use.","next":"Drives evolution of the design system. Owns specific components or patterns end-to-end."},{"name":"Influence & Persuasion","type":"Universal","now":"Persuades PMs and engineers through clear design rationale and evidence.","next":"Influences cross-functional decisions through structured design arguments. Lands difficult trade-offs with senior stakeholders."},{"name":"Mentoring","type":"Seniority-gated","now":"Acts as a reference for junior designers. Provides feedback on craft and process.","next":"Mentors designers through structured coaching. Lifts the team's craft through embedded support."}]},"sr_product_designer_i":{"label":"Senior Product Designer I","level":"IC4","track":"IC","nextId":"lead_product_designer","nextLabel":"Lead Product Designer","nextLevel":"M4","journeyIds":["product_designer","sr_product_designer","sr_product_designer_i","lead_product_designer","head_of_product","cpo"],"summary":"Owns the design of complex, strategic product surface areas. Sets the craft bar for the team. Partners with senior PMs to shape multi-quarter design strategy. Drives the evolution of the design system and design operations. Top of the Product Design IC track at Amenitiz today — continuing growth means stepping onto the manager track as Lead Product Designer.","competencies":[{"name":"Business Acumen","type":"Universal","now":"Anticipates how design investment moves business metrics. Trusted by PMs as a strategic peer.","next":"Connects design strategy to company-level economics. Brings the design perspective to leadership conversations."},{"name":"Customer Centricity","type":"Universal","now":"Sets the standard for customer-centred design. Embeds research practice into squad rituals.","next":"Defines the team's customer-research operating model. Champions hotelier empathy at the leadership level."},{"name":"Visual & Interaction Design","type":"Role-specific","now":"Sets the visual and interaction standard for the team. Drives quality through critique and frameworks.","next":"Defines the visual language and interaction principles of the platform. Pushes the craft beyond category norms."},{"name":"UX Research & Discovery","type":"Role-specific","now":"Designs multi-phase research programmes that resolve strategic uncertainty. Coaches the team on method.","next":"Owns the design discovery muscle for the function. Builds repeatable systems for surfacing customer insight."},{"name":"Design Systems","type":"Role-specific","now":"Drives evolution of the design system. Owns components and patterns end-to-end.","next":"Sets the design system strategy. Aligns it with product, brand and engineering for long-term scalability."},{"name":"Strategic Thinking","type":"Seniority-gated","now":"Shapes multi-quarter design strategy for the area. Aligns design work with company priorities.","next":"Translates company strategy into a multi-year design vision. Anticipates 12-24 month direction for the design function."},{"name":"Mentoring","type":"Seniority-gated","now":"Mentors designers through structured coaching. Lifts the team's craft through embedded support.","next":"Develops senior designers. Becomes a primary multiplier on design team output."},{"name":"Influence & Persuasion","type":"Universal","now":"Influences cross-functional decisions through structured design arguments. Lands difficult trade-offs with senior stakeholders.","next":"Influences executive decisions on product direction. Owns the design narrative to the leadership team."},{"name":"Relationship Management","type":"Seniority-gated","now":"Maintains trusted relationships across Product, Engineering and Brand. Sustained credibility through multiple cycles.","next":"Long-term design partner of choice for senior leaders. Trust compounds across business cycles."},{"name":"Cross-functional Partnership","type":"Role-specific","now":"Acts as a strategic design partner to senior PMs. Brings design earlier into product strategy.","next":"Strategic partner to Product and Engineering leadership. Trusted advisor on the role of design in company strategy."}]},"lead_product_designer":{"label":"Lead Product Designer","level":"M4","track":"Manager","nextId":"head_of_product","nextLabel":"Head of Product","nextLevel":"M5","journeyIds":["product_designer","sr_product_designer","sr_product_designer_i","lead_product_designer","head_of_product","cpo"],"summary":"Leads the Product Design function. Reports to the Head of Product. Hires, coaches and develops designers. Sets the design quality bar across the platform. Owns design strategy, the design system roadmap and the design operating model. Strategic partner to senior PMs and Engineering on the look, feel and ergonomics of Amenitiz.","competencies":[{"name":"Build teams that Perform & Make Impact","type":"Role-specific","now":"Builds and develops the design team. Hires, coaches, gives direct feedback. Sets the design craft bar.","next":"Builds the senior design leadership across surfaces. Develops next-generation design leads."},{"name":"Engage our teams & bring clarity","type":"Role-specific","now":"Connects the design mission to product and company strategy. Brings clarity on priorities and trade-offs.","next":"Defines the design narrative for the function. Aligns Design with Product and Engineering on shared priorities."},{"name":"Drive effective and fast execution","type":"Role-specific","now":"Sets quarterly priorities. Removes blockers. Holds the team accountable for shipping quality work on cadence.","next":"Drives execution across the entire Product organisation. Sets the pace for design-driven initiatives."},{"name":"Role model","type":"Role-specific","now":"Embodies company values. Active mentor in the manager community. Visible craft leader inside and outside the team.","next":"Represents Product Design at executive level. Sets the tone for design culture across the organisation."},{"name":"Visual & Interaction Design","type":"Role-specific","now":"Defines the visual language and interaction principles of the platform. Drives quality through critique and frameworks.","next":"Defines Amenitiz's design philosophy externally. Sets the bar for what \"great Amenitiz design\" looks like in the market."},{"name":"Design Systems","type":"Role-specific","now":"Sets the design system strategy. Aligns it with product, brand and engineering for long-term scalability.","next":"Defines the design infrastructure vision. Treats the system as a strategic asset, not a tactical library."},{"name":"UX Research & Discovery","type":"Role-specific","now":"Owns the design discovery muscle for the function. Builds repeatable systems for surfacing customer insight.","next":"Designs the company's approach to product discovery at scale. Sets the operating model for learning from customers."},{"name":"Strategic Thinking","type":"Seniority-gated","now":"Shapes multi-quarter design strategy. Aligns design work with company priorities.","next":"Translates company strategy into a multi-year design vision. Anticipates 12-24 month direction for the function."},{"name":"Influence & Persuasion","type":"Seniority-gated","now":"Influences cross-functional decisions through structured design arguments. Lands difficult trade-offs with senior stakeholders.","next":"Influences executive decisions on product direction. Owns the design narrative to the leadership team."},{"name":"Cross-functional Partnership","type":"Role-specific","now":"Strategic design partner to Head of Product, senior PMs and Engineering leadership.","next":"Trusted advisor to the CPO on the role of design in company strategy."}]},"head_of_product":{"label":"Head of Product","level":"M5","track":"Manager","nextId":"cpo","nextLabel":"Chief Product Officer","nextLevel":"VP","journeyIds":["head_of_product","cpo"],"summary":"Owns the Product function at company level — Product Management and Product Design. Reports to the CPO. Sets the product strategy aligned with company priorities. Builds and develops the PM and Design teams. Strategic partner to Engineering, GTM and the executive team. Single accountable owner for product outcomes, quality and velocity.","competencies":[{"name":"Build teams that Perform & Make Impact","type":"Role-specific","now":"Builds and develops the PM and Design teams. Hires, coaches, gives direct feedback. Sets the bar for what \"good\" looks like.","next":"Builds the senior Product leadership team across PM and Design. Develops next-generation Heads."},{"name":"Engage our teams & bring clarity","type":"Role-specific","now":"Connects the product mission to company strategy. Brings clarity on priorities and trade-offs.","next":"Defines the Product narrative for the whole company. Aligns Product, Design and Engineering on shared priorities."},{"name":"Drive effective and fast execution","type":"Role-specific","now":"Sets quarterly priorities. Removes blockers. Holds the team accountable for delivery against outcome commitments.","next":"Drives execution across the entire Product organisation. Sets the pace for org-wide initiatives."},{"name":"Role model","type":"Role-specific","now":"Embodies company values. Mentors managers in the manager community. Sets the tone for how Product shows up.","next":"Represents Product at executive and board level. Sets the tone for product culture across the organisation."},{"name":"Strategic Thinking","type":"Seniority-gated","now":"Shapes the product strategy across the company. Anticipates 12-24 month direction.","next":"Translates company strategy into a multi-year product strategy across all surfaces and segments."},{"name":"Product Strategy & Roadmapping","type":"Role-specific","now":"Owns the company-level product roadmap. Sequences bets against clear strategic priorities.","next":"Owns the multi-year product portfolio. Decides which markets, segments and surfaces to invest in."},{"name":"Cross-functional Partnership","type":"Role-specific","now":"Strategic partner to CPO, VP Engineering, Lead Designer, GTM leadership and Finance.","next":"Strategic partner to the CEO and executive team. Trusted advisor at board level on product direction."},{"name":"Influence & Persuasion","type":"Seniority-gated","now":"Influences executive decisions on product priorities. Holds the line on quality and strategy under pressure.","next":"Owns the Product narrative externally — to investors, customers and the market."},{"name":"Analytical Thinking","type":"Universal","now":"Uses product, business and market data to drive strategic decisions. Builds the Product reporting system.","next":"Defines the Product metrics that matter to the company. Connects product insights to GTM, Finance and strategy."},{"name":"Customer Centricity","type":"Universal","now":"Champions the customer voice at the leadership table. Ensures customer insight drives product priorities.","next":"Defines the company's customer-centred product philosophy."}]},"cpo":{"label":"Chief Product Officer","level":"VP","track":"Manager","nextId":"","nextLabel":"—","nextLevel":"—","journeyIds":["cpo"],"summary":"Owns the company's full Product vision and strategy. Oversees Product Management and Product Design. Reports to the CEO and partners with the C-suite on company strategy, market positioning, platform direction and customer experience. Represents Product at board and investor level. Owns product-market fit at every stage of the company's growth.","competencies":[{"name":"Build teams that Perform & Make Impact","type":"Role-specific","now":"Builds the senior Product leadership team across PM, Design and Data. Develops next-generation Product leaders.","next":""},{"name":"Engage our teams & bring clarity","type":"Role-specific","now":"Defines the Product narrative for the company. Ensures every team has clarity on direction, priorities and the why.","next":""},{"name":"Drive effective and fast execution","type":"Role-specific","now":"Drives bold, transformative Product initiatives aligned with company vision. Sets the pace for org-wide change.","next":""},{"name":"Role model","type":"Role-specific","now":"Embodies company values at executive level. Sets the tone for product culture across the organisation.","next":""},{"name":"Strategic Thinking","type":"Seniority-gated","now":"Drives company strategy from the Product perspective. Ensures every major strategic initiative is grounded in product and customer insight.","next":""},{"name":"Customer Centricity","type":"Universal","now":"Champions the customer voice at the C-suite and board. Ensures every business decision is evaluated through the customer lens.","next":""},{"name":"Influence & Persuasion","type":"Seniority-gated","now":"Owns the Product narrative externally — to investors, customers and the market. Shapes decisions across the organisation through vision and trust.","next":""},{"name":"Innovation Mindset","type":"Universal","now":"Establishes the company's product and AI innovation agenda. Embeds modern product practices across the function.","next":""},{"name":"Analytical Thinking","type":"Universal","now":"Promotes data-driven decision-making across the organisation. Ensures Product, Data and Design insights influence company strategy.","next":""},{"name":"Business Acumen","type":"Universal","now":"Translates the commercial and competitive landscape into product strategy. Trusted peer to CEO, CRO and CFO on company-level decisions.","next":""}]}};
+const icTracks = [{"id":"pm","label":"Product Management"},{"id":"design","label":"Product Design"}];
+const icLevels = ["IC5","IC4","IC3","IC2"];
+const icGrid = {"product_manager":{"level":"IC3","track":"pm"},"sr_product_manager":{"level":"IC4","track":"pm"},"sr_product_manager_i":{"level":"IC5","track":"pm"},"principal_product_manager":{"level":"IC5","track":"pm"},"product_designer":{"level":"IC2","track":"design"},"sr_product_designer":{"level":"IC3","track":"design"},"sr_product_designer_i":{"level":"IC4","track":"design"}};
+const mgLevels = ["VP","M5","M4"];
+const mgLadder = {"cpo":{"level":"VP"},"head_of_product":{"level":"M5"},"lead_product_designer":{"level":"M4"}};
+const _coreIC2=[{l:"Ownership, Initiative & Commitment",b:["Takes responsibility for tasks under supervision, ensuring success.","Delivers work that is aligned with high standards and deadlines.","Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'"]},{l:"Speed of execution, Adaptability & Problem Solving",b:["Completes tasks promptly with guidance.","Adapts to immediate changes in priorities.","Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision."]},{l:"Ambition, Continuous Learning & Impact Driven",b:["Delivers work aligned with team objectives, focusing on measurable results.","Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.","Shows commitment to continuous learning and growth; seeks feedback to improve."]},{l:"Team Work, Collaboration, Interpersonal Intelligence & Respect",b:["Supports team success with constructive contributions.","Respects others' input and communicates respectfully and openly.","Maintains a positive attitude to foster a healthy culture and builds trust within the team."]}];
+const _coreIC3plus=[{l:"Ownership, Initiative & Commitment",b:["Takes responsibility for tasks under supervision, ensuring success.","Delivers work that is aligned with high standards and deadlines.","Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'","Delivers high-standard work on time, showing initiative in improving processes.","Ensures alignment with growth and success standards.","Stays on top of responsibilities and demonstrates accountability for impactful results without supervision."]},{l:"Speed of execution, Adaptability & Problem Solving",b:["Completes tasks promptly with guidance.","Adapts to immediate changes in priorities.","Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision.","Delivers quick quality work under changing conditions with limited guidance or supervision.","Manages multiple priorities efficiently.","Adapts quickly to market or organisational changes, demonstrating resilience in a fast-paced environment.","Encourages innovative solutions to meet evolving business needs and balances short-term fixes with long-term considerations."]},{l:"Ambition, Continuous Learning & Impact Driven",b:["Delivers work aligned with team objectives, focusing on measurable results.","Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.","Shows commitment to continuous learning and growth; seeks feedback to improve.","Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.","Exceeds goals by proactively identifying opportunities.","Seeks growth opportunities aligned with company goals."]},{l:"Team Work, Collaboration, Interpersonal Intelligence & Respect",b:["Supports team success with constructive contributions.","Respects others' input and communicates respectfully and openly.","Maintains a positive attitude to foster a healthy culture and builds trust within the team.","Builds strong relationships within the team with stakeholders and collaborators, encouraging collaboration and inclusivity.","Resolves conflicts constructively, fostering stronger team cohesion and trust.","Supports team members in achieving shared goals."]}];
+const _coreM5=[{l:"Ownership, Initiative & Commitment",b:["Takes responsibility for tasks under supervision, ensuring success.","Delivers work that is aligned with high standards and deadlines.","Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'","Delivers high-standard work on time, showing initiative in improving processes.","Ensures alignment with growth and success standards.","Stays on top of responsibilities and demonstrates accountability for impactful results without supervision.","Leads initiatives aligning with company goals and inspires others to take ownership.","Consistently exceeds expectations through proactive effort.","Inspires others to take ownership and responsibility for success."]},{l:"Speed of execution, Adaptability & Problem Solving",b:["Completes tasks promptly with guidance.","Adapts to immediate changes in priorities.","Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision.","Delivers quick quality work under changing conditions with limited guidance or supervision.","Manages multiple priorities efficiently.","Adapts quickly to market or organisational changes, demonstrating resilience in a fast-paced environment.","Encourages innovative solutions to meet evolving business needs and balances short-term fixes with long-term considerations.","Anticipates obstacles and adjusts strategies.","Consistently executes critical projects on tight timelines.","Improves team adaptability, resilience and scalability in dynamic environments.","Diagnoses and resolves complex problems, ensuring alignment with organisational goals."]},{l:"Ambition, Continuous Learning & Impact Driven",b:["Delivers work aligned with team objectives, focusing on measurable results.","Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.","Shows commitment to continuous learning and growth; seeks feedback to improve.","Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.","Exceeds goals by proactively identifying opportunities.","Seeks growth opportunities aligned with company goals.","Shapes high-impact initiatives and aligns efforts with priorities.","Aligns team efforts with strategic priorities, ensuring teams understand the company strategy.","Encourages the team to set ambitious goals and exceed them."]},{l:"Team Work, Collaboration, Interpersonal Intelligence & Respect",b:["Supports team success with constructive contributions.","Respects others' input and communicates respectfully and openly.","Maintains a positive attitude to foster a healthy culture and builds trust within the team.","Builds strong relationships within the team with stakeholders and collaborators, encouraging collaboration and inclusivity.","Resolves conflicts constructively, fostering stronger team cohesion and trust.","Supports team members in achieving shared goals.","Drives alignment across teams for shared success.","Builds cross-functional relationships to drive alignment and shared goals.","Facilitates open dialogue to resolve interpersonal challenges.","Demonstrates transparency and honesty to build trust and alignment."]}];
+const _coreVP=[{l:"Ownership, Initiative & Commitment",b:["Takes responsibility for tasks under supervision, ensuring success.","Delivers work that is aligned with high standards and deadlines.","Shows initiative in improving processes and owning outcomes — always asking 'how can I have more impact?'","Delivers high-standard work on time, showing initiative in improving processes.","Ensures alignment with growth and success standards.","Stays on top of responsibilities and demonstrates accountability for impactful results without supervision.","Leads initiatives aligning with company goals and inspires others to take ownership.","Consistently exceeds expectations through proactive effort.","Inspires others to take ownership and responsibility for success.","Models full commitment and ownership across teams.","Defines and drives strategies aligned with company vision.","Ensures impactful decision-making.","Fosters a culture of ownership and accountability across the organisation."]},{l:"Speed of execution, Adaptability & Problem Solving",b:["Completes tasks promptly with guidance.","Adapts to immediate changes in priorities.","Identifies and understands problems within their scope, breaks down simple problems into manageable tasks, and implements solutions under supervision.","Delivers quick quality work under changing conditions with limited guidance or supervision.","Manages multiple priorities efficiently.","Adapts quickly to market or organisational changes, demonstrating resilience in a fast-paced environment.","Encourages innovative solutions to meet evolving business needs and balances short-term fixes with long-term considerations.","Anticipates obstacles and adjusts strategies.","Consistently executes critical projects on tight timelines.","Improves team adaptability, resilience and scalability in dynamic environments.","Diagnoses and resolves complex problems, ensuring alignment with organisational goals.","Promotes agility across the organisation.","Removes blockers to enable speed and adaptability; aligns resources with strategic priorities.","Ensures the organisation remains competitive and responsive.","Establishes frameworks for proactive problem-solving across teams."]},{l:"Ambition, Continuous Learning & Impact Driven",b:["Delivers work aligned with team objectives, focusing on measurable results.","Seeks personal performance improvement and asks for resources to grow — from mentors, colleagues and manager.","Shows commitment to continuous learning and growth; seeks feedback to improve.","Identifies and delivers impactful work, ensuring their work creates value for the team and impacts project success.","Exceeds goals by proactively identifying opportunities.","Seeks growth opportunities aligned with company goals.","Shapes high-impact initiatives and aligns efforts with priorities.","Aligns team efforts with strategic priorities, ensuring teams understand the company strategy.","Encourages the team to set ambitious goals and exceed them.","Defines and measures impact metrics.","Fosters a culture of continuous learning and ambition; institutionalises continuous learning.","Aligns organisational efforts for long-term growth."]},{l:"Team Work, Collaboration, Interpersonal Intelligence & Respect",b:["Supports team success with constructive contributions.","Respects others' input and communicates respectfully and openly.","Maintains a positive attitude to foster a healthy culture and builds trust within the team.","Builds strong relationships within the team with stakeholders and collaborators, encouraging collaboration and inclusivity.","Resolves conflicts constructively, fostering stronger team cohesion and trust.","Supports team members in achieving shared goals.","Drives alignment across teams for shared success.","Builds cross-functional relationships to drive alignment and shared goals.","Facilitates open dialogue to resolve interpersonal challenges.","Demonstrates transparency and honesty to build trust and alignment.","Fosters and models a culture of collaboration and mutual respect.","Ensures cohesive operations.","Models transparency and honesty in team interactions.","Cultivates emotional intelligence across teams to navigate complex interpersonal challenges."]}];
+const _persona=[{l:"Capability",b:["Sets a clear vision and goals.","Communicates strategic priorities.","Delegates effectively.","Removes obstacles.","Holds people accountable."]},{l:"Compassion",b:["Identifies individual strengths.","Adapts approach to connect with others.","Encourages two-way communication.","Role-models vulnerability & empathy.","Gives and solicits feedback."]},{l:"Community",b:["Ensures alignment within the team.","Communicates openly and inclusively.","Ensures all people are heard.","Creates space for building connection.","Pursues collective growth."]}];
+
+function _toCore(arr) { return arr.map(c => ({label:c.l, bullets:c.b})); }
+
+const levelDefs = {
+  "IC1":{title:"IC1 — Junior",track:"IC",mantra:"Learn the toolkit. Deliver under guidance. Build the foundations.",dimensions:[{label:"Scope of Influence",text:"Self — Focuses on personal learning and skill development. Direct impact is limited to assigned tasks under guidance."},{label:"Complexity & Problem Solving",text:"Executes well-defined tasks following established processes. Learns the team's tools, workflows and discipline."},{label:"Expertise",text:"Building foundational knowledge in the discipline. Curious, eager to learn, open to feedback."}],core:_toCore(_coreIC2),manager:null},
+  "IC2":{title:"IC2 — Specialist",track:"IC",mantra:"Given why, what: figure out HOW then DO.",dimensions:[{label:"Scope of Influence",text:"Team — Work within their own team and mainly have a direct impact on themselves and direct peers."},{label:"Complexity & Problem Solving",text:"Use existing tools and processes to solve tasks/issues assigned to them."},{label:"Expertise",text:"Has working knowledge and experience in their own discipline."}],core:_toCore(_coreIC2),manager:null},
+  "IC3":{title:"IC3 — Senior Specialist",track:"IC",mantra:"Given why: figure out WHAT, HOW then DO.",dimensions:[{label:"Scope of Influence",text:"Department — Work within their own function, occasionally interacts with other departments and has impact on their own function. Often in a mentoring (not managing) role for more junior people."},{label:"Complexity & Problem Solving",text:"Contributes to large projects and is a force of proposition on their own scope, working towards global improvements and achievements."},{label:"Expertise",text:"Has in-depth knowledge of own discipline; acts as a resource for colleagues with less experience. May represent the level at which a career stabilises for many years."}],core:_toCore(_coreIC3plus),manager:null},
+  "IC4":{title:"IC4 — Senior IC / Sub-discipline expert",track:"IC",mantra:"Given white space: figure out WHY, WHAT, HOW, then DO.",dimensions:[{label:"Scope of Influence",text:"Company — Works with peers from different functions and has impact across departments."},{label:"Complexity & Problem Solving",text:"Owns and solves complex tasks that are part of a large project, or leads small projects on their own."},{label:"Expertise",text:"Has in-depth knowledge in own discipline and advanced knowledge of related disciplines."}],core:_toCore(_coreIC3plus),manager:null},
+  "IC5":{title:"IC5 — Principal IC",track:"IC",mantra:"Define what doesn't exist yet. Shape direction across the function.",dimensions:[{label:"Scope of Influence",text:"Function-wide — Influences strategic decisions across the entire People function and adjacent disciplines."},{label:"Complexity & Problem Solving",text:"Owns the most ambiguous, multi-year challenges. Frames problems that others didn't know existed and brings clarity to the unknown."},{label:"Expertise",text:"Recognised authority. Sets the standards for the discipline. Represents the function externally (recruiting, partnerships, industry conversations)."}],core:_toCore(_coreIC3plus),manager:null},
+  "M3":{title:"M3 — Team Leader",track:"Manager",mantra:"Given what: figure out HOW with my team, then DO.",dimensions:[{label:"Manager Scope",text:"First-time manager. Coordinates a small team of ICs (typically junior) and external partners. Splits time between management and direct delivery."},{label:"Responsibility & Accountability",text:"Owns team's deliverables. Provides coaching and feedback. Reports to a manager who owns the people-management decisions."}],core:_toCore(_coreIC3plus),manager:_toCore(_persona)},
+  "M4":{title:"M4 — Manager",track:"Manager",mantra:"Given why: figure out WHAT, HOW with my team, then DO.",dimensions:[{label:"Manager Scope",text:"Manages a single team with a mix of seniority and roles. Most of time is spent on people management and team direction."},{label:"Responsibility & Accountability",text:"Owns team performance, hiring, performance management, development. Contributes to function strategy."}],core:_toCore(_coreM5),manager:_toCore(_persona)},
+  "M5":{title:"M5 — Head of",track:"Manager",mantra:"With increasing scope, given white space: figure out WHY, WHAT, HOW, then DO.",dimensions:[{label:"Manager Scope",text:"Owns performance of, and is accountable for, the results of one or more teams representing a wider activity. Sets the function roadmap driven by company strategy."},{label:"Responsibility & Accountability",text:"Proposes budget and workforce planning. Role-models company culture and mentors managers in the manager community."}],core:_toCore(_coreM5),manager:_toCore(_persona)},
+  "M6":{title:"M6 — Director",track:"Manager",mantra:"Scale the function. Shape the company strategy from the perspective of your department.",dimensions:[{label:"Manager Scope",text:"Owns a department spanning multiple teams and sub-functions. Has managers reporting in. Final decision-maker for the department."},{label:"Responsibility & Accountability",text:"Defines the multi-year roadmap, budget and workforce plan for the department. Builds and develops the senior leadership team. Represents the department to board level."}],core:_toCore(_coreM5),manager:_toCore(_persona)},
+  "VP":{title:"VP — Vice President",track:"Manager",mantra:"Make the company successful — both in terms of your department and company operations as a whole.",dimensions:[{label:"Manager Scope",text:"Manages a whole department with several levels of management below them. Final decision-maker in the department; contributes to company-wide decisions alongside other leaders."},{label:"Responsibility & Accountability",text:"Responsible for the good execution of teams and accountable for results. Owns culture, hiring strategy, and external representation of the People function."}],core:_toCore(_coreVP),manager:_toCore(_persona)}
+};
+
+// ── BUILD PATHS ──
+function buildPaths() {
+  const c=document.getElementById('pathsContainer');
+  let html='';
+  // IC
+  html+='<div class="path-section path-section-ic"><div class="path-head"><div class="path-head-text"><div class="path-head-title">Individual Contributor</div><div class="path-head-sub">Deepen your craft. Levels go from IC2 up to IC5. Product Management extends all the way to IC5 with two senior IC roles co-existing (Senior PM I and Principal PM). Product Design tops out at IC4 (Senior Product Designer I) — beyond that, the path crosses into the manager track.</div></div></div>';
+  const _gridCols = `grid-template-columns:56px repeat(${icTracks.length},minmax(180px,1fr));min-width:${56 + icTracks.length * 186 + 20}px;`;
+  html+=`<div class="ic-grid-wrap"><div class="ic-grid" style="${_gridCols}"><div></div>`;
+  icTracks.forEach(t => { html += `<div class="track-header">${t.label}</div>`; });
+  icLevels.forEach(lvl => {
+    html += `<div class="level-label ic-label" data-level="${lvl}" title="Click to see ${lvl} level definition">${lvl}</div>`;
+    icTracks.forEach(track => {
+      const rolesHere = Object.keys(icGrid).filter(rid => icGrid[rid].level===lvl && icGrid[rid].track===track.id);
+      if (rolesHere.length === 0) { html += '<div class="org-empty"></div>'; }
+      else if (rolesHere.length === 1) { html += `<div class="org-cell" data-id="${rolesHere[0]}">${roles[rolesHere[0]].label}</div>`; }
+      else { html += `<div class="ic-cell-stack">` + rolesHere.map(rid => `<div class="org-cell" data-id="${rid}">${roles[rid].label}</div>`).join('') + `</div>`; }
+    });
+  });
+  html+='</div></div></div>';
+  // MG
+  html+='<div class="path-section path-section-mg"><div class="path-head"><div class="path-head-text"><div class="path-head-title">Managerial</div><div class="path-head-sub">Lead the Product organisation. Lead Designer at M4, Head of Product at M5, Chief Product Officer at the top.</div></div></div>';
+  html+='<div class="mg-ladder">';
+  mgLevels.forEach(lvl => {
+    html += `<div class="level-label mg-label" data-level="${lvl}" title="Click to see ${lvl} level definition">${lvl}</div>`;
+    const rolesAtLevel = Object.keys(mgLadder).filter(rid => mgLadder[rid].level===lvl);
+    if (rolesAtLevel.length === 0) {
+      html += '<div class="org-empty"></div>';
+    } else if (rolesAtLevel.length === 1) {
+      const rid = rolesAtLevel[0];
+      html += `<div class="org-cell org-cell-mg" data-id="${rid}">${roles[rid].label}</div>`;
+    } else {
+      html += `<div class="org-cell-row">` + rolesAtLevel.map(rid => `<div class="org-cell org-cell-mg" data-id="${rid}">${roles[rid].label}</div>`).join('') + `</div>`;
+    }
+  });
+  html+='</div></div>';
+  c.innerHTML=html;
+  c.querySelectorAll('.org-cell').forEach(cell => cell.addEventListener('click', () => render(cell.dataset.id)));
+  c.querySelectorAll('.level-label').forEach(lbl => lbl.addEventListener('click', () => onLevelLabelClick(lbl.dataset.level)));
+}
+
+// ── PANEL TOGGLE ──
+function setPanelOpen(panelId, open) { document.getElementById(panelId).classList.toggle('is-open', open); }
+
+// Toggle on header click — script is at end of body so DOM is ready
+document.querySelectorAll('.panel-header').forEach(h => {
+  h.addEventListener('click', (e) => {
+    // Don't toggle if user clicks on a button/tab inside the header (none here, but safe)
+    h.closest('.panel').classList.toggle('is-open');
+  });
+});
+
+// ── LEVEL DEFINITION (Section 2 — collapsible) ──
+let _currentLevel = null;
+
+function renderLevelDefinition(lvl) {
+  const def = levelDefs[lvl];
+  if (!def) return;
+  const panel = document.getElementById('ldPanel');
+  panel.classList.toggle('is-mg', def.track==='Manager');
+  document.getElementById('ldTitle').innerHTML = `<span class="panel-title-strong">${def.title}</span> · ${def.track==='Manager'?'Manager track':'IC track'}`;
+  let html = `<div class="ld-mantra">"${def.mantra}"</div>`;
+  html += `<div class="ld-grid${def.dimensions.length===2?' cols-2':''}">`;
+  html += def.dimensions.map(d => `<div class="ld-dim"><div class="ld-dim-label">${d.label}</div><div class="ld-dim-text">${d.text}</div></div>`).join('');
+  html += '</div>';
+  document.getElementById('ldInner').innerHTML = html;
+  document.querySelectorAll('.level-label').forEach(l => l.classList.toggle('active-level', l.dataset.level===lvl));
+}
+
+// ── COMPETENCIES (Section 5 — collapsible with tabs) ──
+let _activeCmpTab = 'core';
+
+function renderCompetencies(lvl) {
+  const def = levelDefs[lvl];
+  if (!def) return;
+  const panel = document.getElementById('cmpPanel');
+  panel.classList.toggle('is-mg', def.track==='Manager');
+  document.getElementById('cmpTitle').innerHTML = `<span class="panel-title-strong">${def.title}</span> · ${def.track==='Manager'?'Manager track':'IC track'}`;
+
+  const tabsEl = document.getElementById('cmpTabs');
+  let tabsHtml = `<button class="cmp-tab" data-tab="core"><span class="cmp-tab-dot dot-core"></span>Core</button>`;
+  if (def.manager) tabsHtml += `<button class="cmp-tab" data-tab="persona"><span class="cmp-tab-dot dot-persona"></span>Manager Persona</button>`;
+  tabsEl.innerHTML = tabsHtml;
+  tabsEl.querySelectorAll('.cmp-tab').forEach(t => t.addEventListener('click', () => switchCmpTab(t.dataset.tab)));
+
+  const contentsEl = document.getElementById('cmpContents');
+  let cHtml = `<div class="cmp-content" data-tab="core"><div class="cmp-grid-2">`;
+  cHtml += def.core.map(c => `<div class="cmp-card"><div class="cmp-card-label">${c.label}</div><ul class="cmp-bullets">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
+  cHtml += '</div></div>';
+  if (def.manager) {
+    cHtml += `<div class="cmp-content" data-tab="persona"><div class="cmp-grid-3">`;
+    cHtml += def.manager.map(c => `<div class="cmp-card persona"><div class="cmp-card-label">${c.label}</div><ul class="cmp-bullets">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul></div>`).join('');
+    cHtml += '</div></div>';
+  }
+  contentsEl.innerHTML = cHtml;
+
+  if (_activeCmpTab==='persona' && !def.manager) _activeCmpTab='core';
+  switchCmpTab(_activeCmpTab);
+}
+
+function switchCmpTab(tab) {
+  _activeCmpTab = tab;
+  document.querySelectorAll('#cmpTabs .cmp-tab').forEach(t => t.classList.toggle('active', t.dataset.tab===tab));
+  document.querySelectorAll('#cmpContents .cmp-content').forEach(c => c.classList.toggle('active', c.dataset.tab===tab));
+}
+
+// ── HANDLE LEVEL LABEL CLICK ──
+// Clicking a level label = explore that level. Deselect any role to avoid confusing dual highlight.
+function onLevelLabelClick(lvl) {
+  _currentLevel = lvl;
+  document.querySelectorAll('.org-cell').forEach(c => c.classList.remove('active'));
+  renderLevelDefinition(lvl);
+  renderCompetencies(lvl);
+  setPanelOpen('ldPanel', true);
+  setPanelOpen('cmpPanel', true);
+  setTimeout(() => { document.getElementById('ldPanel').scrollIntoView({behavior:'smooth', block:'start'}); }, 100);
+}
+
+// ── ROLE COMPETENCIES (Section 6 — always visible) ──
+function badge(type) {
+  if (type==="Universal") return '<span class="badge b-u">universal</span>';
+  if (type==="Role-specific") return '<span class="badge b-r">role-specific</span>';
+  return '<span class="badge b-s">seniority-gated</span>';
+}
+
+function getIC2Peers(roleId) { return Object.entries(roles).filter(([id,r]) => r.track==='IC' && r.level==='IC2' && id!==roleId).map(([id,r]) => ({id,label:r.label})); }
+function getSameLevelPeers(roleId) { const role=roles[roleId]; if (role.track!=='IC') return []; return Object.entries(roles).filter(([id,r]) => r.track==='IC' && r.level===role.level && id!==roleId).map(([id,r]) => ({id,label:r.label})); }
+
+function renderLaterals(roleId) {
+  const lateralsEl=document.getElementById('lateralsRow');
+  const role=roles[roleId];
+  if (role.track==='Manager') { lateralsEl.innerHTML='<span class="laterals-empty">This role is unique at this level on the Managerial path.</span>'; lateralsEl.style.display='flex'; return; }
+  if (role.level==='IC2') {
+    const peers=getSameLevelPeers(roleId);
+    lateralsEl.innerHTML=`<span class="laterals-label">Lateral moves at IC2:</span>` + peers.map(l => `<button class="lateral-pill" data-id="${l.id}">${l.label}</button>`).join('');
+  } else {
+    const ic2Peers=getIC2Peers(roleId);
+    let html=`<span class="laterals-note-label">⚠ Switching function at ${role.level}</span><span class="laterals-note">usually means restarting at IC2 in the new specialty — it's not a same-level switch. Entry roles in other functions:</span>`;
+    html += ic2Peers.map(l => `<button class="lateral-pill" data-id="${l.id}">${l.label}</button>`).join('');
+    lateralsEl.innerHTML=html;
+  }
+  lateralsEl.querySelectorAll('.lateral-pill').forEach(p => p.addEventListener('click', () => render(p.dataset.id)));
+  lateralsEl.style.display='flex';
+}
+
+function render(roleId) {
+  const role=roles[roleId];
+  // Highlight the role + the matching level (replaces previous level highlight)
+  document.querySelectorAll('.org-cell').forEach(b => b.classList.toggle('active', b.dataset.id===roleId));
+  document.querySelectorAll('.level-label').forEach(l => l.classList.toggle('active-level', l.dataset.level===role.level));
+
+  // Journey
+  const jEl=document.getElementById('journey');
+  jEl.innerHTML='';
+  const ids=role.journeyIds, ci=ids.indexOf(roleId);
+  ids.forEach((id,i) => {
+    const r=roles[id];
+    const cls = i<ci?'j-past' : i===ci?'j-current' : i===ci+1?'j-next' : 'j-future';
+    const lc = i===ci?'current' : i===ci+1?'next' : '';
+    const trackCls = r.track==='Manager' ? ' j-mg' : '';
+    const labelTrackCls = r.track==='Manager' ? ' j-mg-label' : '';
+    jEl.innerHTML += `<div class="jstep" data-id="${id}"><div class="jcircle ${cls}${trackCls}">${r.level}</div><div class="jlabel ${lc}${labelTrackCls}">${r.label}</div></div>`;
+    if (i<ids.length-1) {
+      const isOpt = roles[id].track==='IC' && roles[ids[i+1]].track==='Manager';
+      const arrowCls = (i===ci?'active':'') + (isOpt?' j-optional':'');
+      jEl.innerHTML += isOpt ? `<div class="jarrow-wrap"><div class="joptional-label">optional</div><div class="jarrow ${arrowCls}"></div></div>` : `<div class="jarrow ${arrowCls}"></div>`;
+    }
+  });
+  jEl.querySelectorAll('.jstep').forEach(step => step.addEventListener('click', () => render(step.dataset.id)));
+
+  renderLaterals(roleId);
+
+  // (role summary removed — role identity is communicated via the role grid highlight, the NOW column header in progression, and the mini career path in "Your next role")
+  const isMg = role.track==='Manager';
+
+  // Update level def + competencies content (but don't auto-toggle open state)
+  _currentLevel = role.level;
+  renderLevelDefinition(role.level);
+  renderCompetencies(role.level);
+
+  // Current level progression card
+  renderCurlevCard(role, roleId);
+
+  // Progression path — grouped role competencies
+  renderProgressionGroups(role, roleId);
+
+  // Next role section
+  renderNextRole(role);
+}
+
+// ── LEVEL TRANSITIONS (highlights for "Your next role") ──
+const levelTransitions = {"IC1→IC2":{"progression":"Demonstrated mastery of foundational tasks, consistent delivery quality and growing autonomy typically unlock progression to","highlights":["You shift from <strong>learning under guidance</strong> to <strong>delivering autonomously</strong>","Scope expands from <strong>defined tasks</strong> to <strong>owning your daily workload</strong>","You build a <strong>solid functional toolkit</strong> for your discipline","You start being trusted with <strong>real stakeholder requests</strong>"]},"IC2→IC3":{"progression":"Demonstrated impact, deeper expertise and consistent delivery typically unlock progression to","highlights":["You go from <strong>following processes</strong> to <strong>optimising them</strong>","Scope expands from <strong>your tasks</strong> to <strong>your function</strong>","You become a <strong>reference point</strong> for junior peers","You <strong>mentor</strong> (informally) and influence the broader function"]},"IC3→IC4":{"progression":"Function-wide impact, deep specialisation and cross-functional collaboration typically unlock progression to","highlights":["You <strong>set the standard</strong> for your specialisation","Scope moves from your function to <strong>cross-functional impact</strong>","You <strong>mentor</strong> the broader IC track and influence strategy","You represent the function in <strong>leadership discussions</strong>"]},"IC4→IC5":{"progression":"Multi-year impact, recognised expertise and shaping the function direction typically unlock progression to","highlights":["You move from <strong>function expert</strong> to <strong>function shaper</strong>","Scope expands to <strong>multi-year strategic decisions</strong>","You <strong>partner with VPs and Directors</strong> as a senior advisor","You become a <strong>recognised authority</strong> inside and outside Amenitiz"]},"IC3→M3":{"progression":"Coaching aptitude and ambition to lead a small team typically unlock progression to","highlights":["You shift from <strong>doing the work</strong> to <strong>helping others do it well</strong>","Scope moves from your craft to <strong>a small team and vendor network</strong>","You take on <strong>hiring, coaching and feedback</strong> responsibilities","You split time between management and direct delivery"]},"IC3→M5":{"progression":"Function-level scope and ambition to lead a multi-disciplinary team typically unlock progression to","highlights":["You shift from <strong>doing the work</strong> to <strong>building the function</strong>","Scope moves from your craft to <strong>the whole sub-function</strong>","You own <strong>strategy, hiring and roadmap</strong>","You skip M3/M4 because the function structure doesn't include them"]},"IC5→M5":{"progression":"Function-leading expertise combined with strong people leadership instincts typically unlock progression to","highlights":["You shift from <strong>function expert</strong> to <strong>function leader</strong>","Scope expands from <strong>technical vision</strong> to <strong>team performance and strategy</strong>","You own <strong>hiring, coaching and the function roadmap</strong>","You move from <strong>shaping how we work</strong> to <strong>shaping what we work on and why</strong>"]},"M3→M4":{"progression":"Team performance, broader scope and demonstrated people leadership typically unlock progression to","highlights":["Scope expands from a small team to a <strong>full team with mixed seniority</strong>","Most of your time becomes <strong>people management and team direction</strong>","You own <strong>hiring, performance management and development</strong> for the team","You contribute to <strong>function strategy</strong>, not just execution"]},"M4→M5":{"progression":"Multi-team accountability and function-shaping leadership typically unlock progression to","highlights":["Scope expands to <strong>one or more teams forming a wider activity</strong>","You set the <strong>function roadmap and strategy</strong>","You propose <strong>budget and workforce planning</strong>","You mentor managers in the manager community"]},"M5→M6":{"progression":"Multi-team leadership, executive-level influence and proven function-building track record typically unlock progression to","highlights":["You move from <strong>head of function</strong> to <strong>People executive</strong>","Scope expands from a single function to <strong>a multi-team department</strong>","You define the <strong>multi-year strategy and roadmap</strong>","You become the <strong>strategic voice of the department</strong> at the leadership table"]},"M6→VP":{"progression":"Department-defining vision, board-level impact and organisation-wide leadership typically unlock progression to","highlights":["You move from <strong>department executive</strong> to <strong>company executive</strong>","Scope expands to <strong>the entire People organisation</strong>","You become a <strong>final decision-maker</strong> and contribute to company strategy","You shape <strong>culture, hiring and direction</strong> at the org level"]},"M5→VP":{"progression":"Function-leading impact, company-level influence and proven track record of building a Product organisation typically unlock progression to","highlights":["You move from <strong>head of function</strong> to <strong>Chief Product Officer</strong>","Scope expands from a single function to <strong>the entire Product organisation</strong>","You become a <strong>final decision-maker</strong> on Product direction and a peer to the CEO","You own the <strong>Product narrative externally</strong> — to investors, customers and the market"]},"IC4→M4":{"progression":"Top-of-track design craft combined with strong people leadership instincts typically unlock progression to","highlights":["You shift from <strong>doing the work</strong> to <strong>helping others do it well</strong>","Scope expands from your craft to <strong>the design team and the design operating model</strong>","You take on <strong>hiring, coaching and performance management</strong>","You move from <strong>shaping how we design</strong> to <strong>shaping what we design and why</strong>"]}};
+
+function getTransitionKey(role) {
+  if (!role.nextId) return null;
+  return `${role.level}→${role.nextLevel}`;
+}
+
+function renderCurlevCard(role, roleId) {
+  const isMg = role.track==='Manager';
+  const card = document.getElementById('curlevCard');
+  card.classList.toggle('is-mg', isMg);
+  if (!role.nextId) {
+    // No fixed next role — check whether the journey still has optional steps beyond current position
+    const ids = role.journeyIds || [];
+    const ci = ids.indexOf(roleId);
+    const hasOptional = ci >= 0 && ci < ids.length - 1;
+    if (hasOptional) {
+      // IC3-style "top of discipline but optional manager continuations exist"
+      const optSteps = ids.slice(ci+1).map(id => roles[id]).filter(Boolean);
+      const stepsTxt = optSteps.map(r => `<strong>${r.label}</strong> (${r.level})`).join(' → ');
+      card.innerHTML = `<span class="curlev-pill">Top of IC track</span><div class="curlev-headline">Top of the IC track for your discipline.</div><div class="curlev-text">Many specialists make this their long-term home — growth is about <strong>deepening craft and broadening scope</strong> within the level (see right). Moving onto the manager track is an <strong>optional</strong> path, not the next step. Possible continuations: ${stepsTxt}.</div>`;
+    } else {
+      // Truly terminal — VP at top of company, OR IC role with no manager continuations
+      if (role.track === 'IC') {
+        card.innerHTML = `<span class="curlev-pill">Top of IC track</span><div class="curlev-headline">Top of the IC track for your discipline.</div><div class="curlev-text">Many specialists make this their long-term home — growth is about <strong>deepening craft and broadening scope</strong> within the level (see right). Moving onto the manager track is an <strong>optional</strong> path, not the next step.</div>`;
+      } else {
+        card.innerHTML = `<span class="curlev-pill">Top of track</span><div class="curlev-headline">You've reached the most senior level on this path.</div><div class="curlev-text">From here, growth is about <strong>broadening scope, shaping culture and elevating the entire function</strong> rather than moving to a different level.</div>`;
+      }
+    }
+    return;
+  }
+  const key = getTransitionKey(role);
+  const t = levelTransitions[key];
+  const headline = isMg ? "Leadership & scope-driven" : "Performance & scope-driven";
+  const txt = t ? t.progression : "Demonstrated impact, expanded scope and consistent delivery typically unlock progression to";
+  card.innerHTML = `<span class="curlev-pill">Progression</span><div class="curlev-headline">${headline}</div><div class="curlev-text">${txt} <strong>${role.nextLabel}</strong> (${role.nextLevel}).</div>`;
+}
+
+// ── PROGRESSION PATH — grouped by type ──
+function renderProgressionGroups(role, roleId) {
+  const groups = [
+    {key:"Universal", title:"Universal — the foundations", hint:"expected at every role across Amenitiz", cls:"is-u"},
+    {key:"Role-specific", title:"Role-specific — your craft", hint:"unique to this discipline and track", cls:"is-r"},
+    {key:"Seniority-gated", title:"Seniority-gated — leadership edge", hint:"unlock with broader scope and influence", cls:"is-s"}
+  ];
+  // Decide the NEXT column label based on whether we have a fixed next role, optional paths, or true top of track
+  let nextLabel;
+  if (role.nextId) {
+    nextLabel = `${role.nextLabel} — ${role.nextLevel} · next`;
+  } else {
+    // Check if any competency has a meaningful "next" description (not "—")
+    const hasGrowthData = (role.competencies || []).some(c => c.next && c.next !== '—' && !c.next.startsWith('—'));
+    if (hasGrowthData) {
+      nextLabel = `Growth direction · within this level`;
+    } else {
+      nextLabel = `Top of track · no further level`;
+    }
+  }
+  let html = '';
+  groups.forEach(g => {
+    const items = role.competencies.filter(c => c.type===g.key);
+    if (items.length===0) return;
+    let nowRows='', nextRows='';
+    items.forEach(c => {
+      const isNA = c.now.startsWith('Not yet applicable');
+      const isNextNA = !c.next || c.next==='—';
+      nowRows += `<div class="comp-row"><div class="comp-name">${c.name}</div><div class="${isNA?'comp-na':'comp-desc'}">${c.now}</div></div>`;
+      nextRows += `<div class="comp-row"><div class="comp-name">${c.name}</div><div class="${isNextNA?'comp-na':'comp-desc'}">${isNextNA?'No further progression at this level.':c.next}</div></div>`;
+    });
+    html += `<div class="cmp-group ${g.cls}">
+      <div class="cmp-group-banner">
+        <span class="cmp-group-title">${g.title}</span>
+        <span class="cmp-group-hint">— ${g.hint}</span>
+        <span class="cmp-group-count">${items.length} competenc${items.length===1?'y':'ies'}</span>
+      </div>
+      <div class="cmp-group-body">
+        <div class="cmp-group-col is-now">
+          <div class="cmp-group-col-h">${role.label} — ${role.level} · NOW</div>
+          ${nowRows}
+        </div>
+        <div class="cmp-group-col is-next">
+          <div class="cmp-group-col-h">${nextLabel.toUpperCase()}</div>
+          ${nextRows}
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('progGroups').innerHTML = html;
+}
+
+// ── NEXT ROLE SECTION ──
+function renderNextRole(role) {
+  const block = document.getElementById('nextroleBlock');
+  if (!role.nextId) {
+    block.style.display='none';
+    return;
+  }
+  block.style.display='block';
+  const nextRole = roles[role.nextId];
+  const key = getTransitionKey(role);
+  const t = levelTransitions[key] || { highlights: [
+    "You take on <strong>broader scope</strong> at the next level",
+    "Your <strong>impact grows</strong> beyond your current team",
+    "You become a <strong>reference</strong> for others on your craft",
+    "You contribute to <strong>strategic decisions</strong> in your area"
+  ]};
+
+  // Mini career path: current + next
+  const pathEl = document.getElementById('nextrolePath');
+  const nextIsMg = nextRole.track==='Manager';
+  pathEl.classList.toggle('is-mg', nextIsMg);
+  pathEl.innerHTML = `
+    <div class="blob jb1"></div>
+    <div class="nextrole-path-label">your career path</div>
+    <div class="nextrole-path-flow">
+      <div class="nrp-step"><div class="nrp-circle current">${role.level}</div><div class="nrp-label">${role.label}</div></div>
+      <div class="nrp-arrow"></div>
+      <div class="nrp-step"><div class="nrp-circle next">${nextRole.level}</div><div class="nrp-label next">${nextRole.label}</div></div>
+    </div>`;
+
+  // Detail card
+  const detailEl = document.getElementById('nextroleDetail');
+  const highlightsHtml = t.highlights.map(h => `<div class="highlight-box">${h}</div>`).join('');
+
+  // Focus competencies: pick role-specific + seniority-gated competencies from current role's progression
+  // (the ones that grow most by the next level)
+  const focusComps = role.competencies
+    .filter(c => c.type !== 'Universal' && c.next && c.next!=='—' && !c.next.startsWith('—'))
+    .slice(0, 4)
+    .map(c => c.name);
+
+  const focusHtml = focusComps.length>0 ? `
+    <div class="focus-block">
+      <div class="focus-label">To get there, focus on developing</div>
+      <div class="focus-badges">${focusComps.map(f => `<span class="focus-badge">${f}</span>`).join('')}</div>
+    </div>` : '';
+
+  detailEl.innerHTML = `
+    <div class="nextrole-detail-deco"></div>
+    <div class="nextrole-detail-label"><span class="nextrole-detail-arrow">→</span> Next stop in your career</div>
+    <div class="nextrole-detail-title">${nextRole.label} <span class="nextrole-level-pill">${nextRole.level}</span></div>
+    <div class="nextrole-detail-desc">${nextRole.summary}</div>
+    <div class="highlights">${highlightsHtml}</div>
+    ${focusHtml}`;
+}
+
+buildPaths();
+render('product_manager');
+// Both Level Definition and Competencies start CLOSED. User opens by clicking level labels or panel headers.
+
+</script>
+</body>
+</html>
